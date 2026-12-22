@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Builds gpf-sb-offline.html and attaches it to the release for a v* tag.
+#
+# It never publishes a release by itself:
+#   * if the release already exists (the normal case: you create the release,
+#     with its tag, on GitHub), the file is attached to it;
+#   * if only the tag was pushed, a DRAFT pre-release is created with the file
+#     attached, for a maintainer to review and publish.
+name: Attach offline file to release
+
+on:
+  push:
+    tags: ['v*']
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+# Publishing a release can fire both triggers; one run at a time per tag,
+# so the two never upload at the same moment.
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          # No npm cache here: this job can write to the repository, so it
+          # never restores a cache that another workflow could have written.
+      - run: npm ci
+      - run: npm run build:offline
+      - name: Attach to the release (or create a draft pre-release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-offline/gpf-sb-offline.html --clobber
+          else
+            gh release create "$TAG" dist-offline/gpf-sb-offline.html --draft --prerelease \
+              --title "GPF-SB $TAG" \
+              --notes "Draft pre-release. Download gpf-sb-offline.html and double-click it to use GPF-SB offline."
+          fi
