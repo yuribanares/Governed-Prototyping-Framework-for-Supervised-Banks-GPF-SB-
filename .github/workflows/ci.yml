@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
-# Checks every pull request: config is valid and the generated app config is
-# up to date, tests pass, and the built-in sensitive-content checks are clean.
+# Checks every pull request and every push to main.
 name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,13 +14,43 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '20'
-      - name: Validate config (and check the generated app config)
-        run: node tools/validate-config.mjs --check
-      - name: Run tests
-        run: node --test
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install (exact versions from package-lock.json)
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Validate config/framework.json
+        run: npm run validate-config
       - name: Scan for sensitive content (built-in checks only)
-        run: node tools/scan-sensitive.mjs --builtin-only
+        run: npm run scan -- --builtin-only
+      - name: Build for GitHub Pages
+        run: npm run build
+      - name: Build the single-file offline version
+        run: npm run build:offline
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    # Browser tests of both builds and the dev server (Playwright, Chromium).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run build:offline
+      - run: npm run e2e
