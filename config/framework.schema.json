@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-/config/framework.schema.json",
+  "title": "GPF-SB framework configuration",
+  "description": "Developer template for GPF-SB. Cross-references (gate ids, prototype type ids, one advice cell per main question and level, one tier per level, exactly one control point recorded in the choice step) are checked by tools/validate-config.mjs, which implements every rule here.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "gates",
+    "levels",
+    "criteria",
+    "tierRule",
+    "tiers",
+    "mainQuestions",
+    "prototypeTypes",
+    "advice",
+    "controlPoints",
+    "stepRecordFields",
+    "disclaimers"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "text",
+            "textarea",
+            "date",
+            "select",
+            "yesno",
+            "prototypeType"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "select"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "advised",
+        "dataRule"
+      ],
+      "properties": {
+        "advised": {
+          "$ref": "#/$defs/id",
+          "description": "Id of a prototype type."
+        },
+        "alternative": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id of an allowed alternative type, or null."
+        },
+        "dataRule": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "shortName",
+        "version",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "releaseDate": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      }
+    },
+    "principles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Levels run 1, 2, 3 and so on, in order.",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "help",
+          "levels"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "help": {
+            "type": "string",
+            "minLength": 1
+          },
+          "levels": {
+            "type": "array",
+            "description": "One entry for each defined level.",
+            "items": {
+              "type": "object",
+              "required": [
+                "level",
+                "label"
+              ],
+              "properties": {
+                "level": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tierRule": {
+      "type": "object",
+      "required": [
+        "method",
+        "text",
+        "judgeAs"
+      ],
+      "properties": {
+        "method": {
+          "const": "max"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "judgeAs": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "tiers": {
+      "type": "array",
+      "description": "Exactly one tier for each level.",
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "name",
+          "when",
+          "requires"
+        ],
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "mainQuestions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "asks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prototypeTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "shortName",
+          "whatItIs",
+          "bestForText",
+          "dataRule"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shortName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "whatItIs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string"
+          },
+          "bestFor": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "bestForText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataRule": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "advice": {
+      "type": "object",
+      "description": "Keyed by main question id, then by level number as text.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/$defs/cell"
+        }
+      }
+    },
+    "adviceNotes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "controlPoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "gate",
+          "recordedIn",
+          "check",
+          "bsp",
+          "fields"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "gate": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "recordedIn": {
+            "enum": [
+              "choice",
+              "checklist"
+            ]
+          },
+          "check": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bsp": {
+            "type": "object",
+            "required": [
+              "area",
+              "references",
+              "why"
+            ],
+            "properties": {
+              "area": {
+                "type": "string",
+                "minLength": 1
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        }
+      }
+    },
+    "stepRecordFields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "bspNote": {
+      "type": "string"
+    },
+    "disclaimers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

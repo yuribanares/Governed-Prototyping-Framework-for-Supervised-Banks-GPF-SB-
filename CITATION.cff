@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the dissertation it comes from, as below."
+type: software
+title: "GPF-SB: Governed Prototyping Framework for Supervised Banks"
+version: 0.3.0
+date-released: 2026-12-22
+abstract: "An open, forkable program that guides bank staff through a risk tier, the choice of prototype type and the control points at each approval step, with a developer template in which a bank sets its own risk levels and main questions. Draft pre-release under expert review; not bank policy."
+authors:
+  - family-names: "Bañares"
+    given-names: "Uly Alfred C."
+    affiliation: "Batangas State University"
+license: Apache-2.0
+repository-code: "https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-"
+keywords:
+  - prototyping
+  - low-code
+  - governance
+  - banking
+  - design science
+preferred-citation:
+  type: thesis
+  title: "From Concept to Channel: governed low-code and no-code prototyping in a supervised bank (dissertation proposal, in progress)"
+  authors:
+    - family-names: "Bañares"
+      given-names: "Uly Alfred C."
+  thesis-type: "Doctor of Technology dissertation proposal"
+  institution:
+    name: "Batangas State University"
+  year: 2026
+  notes: "Dissertation proposal, in progress."
