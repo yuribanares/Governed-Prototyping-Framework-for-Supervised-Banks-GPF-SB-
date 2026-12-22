@@ -1,0 +1,12 @@
+# Private list of sensitive terms for tools/scan-sensitive.mjs (and any
+# misnamed copy such as .sensitive-terms.local.txt). Never commit.
+.sensitive-terms.local*
+
+# Records exported from the app while testing
+gpfsb-record-*.json
+gpfsb-record-*.md
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+node_modules/
