@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Keep line endings as LF everywhere (the generated app config is compared byte for byte).
+# Keep line endings as LF everywhere.
 * text=auto eol=lf
 *.xlsx binary
+*.png binary
+*.woff2 binary
