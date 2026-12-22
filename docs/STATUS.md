@@ -1,11 +1,11 @@
 # Status
 
-> **Pre-release v0.3: under expert review. Not bank policy. Version 1.0 will be locked after expert acceptance.**
+> **App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
 
 | Item | Status |
 |---|---|
-| Version | 0.3.0, draft pre-release, released 2026-12-22 |
-| Framework content | Version 0.3, under formative evaluation by experts |
+| Program version | 0.4.0, draft pre-release, released 2026-12-23 |
+| Framework content | Version 0.3.0 (unchanged in program version 0.4.0), under formative evaluation by experts |
 | Version lock | Version 1.0.0 will be locked after expert acceptance (see [GOVERNANCE.md](../GOVERNANCE.md)) |
 | Bank policy | No. It is a proposal under evaluation, not the policy of any bank |
 | Data | None. The repository holds no bank data, and the app stores and sends nothing |
@@ -24,4 +24,5 @@ Results of the review may change any of these before version 1.0.
 - The BSP mapping shows alignment with BSP expectations; it is not proof of compliance, and it is not legal advice.
 - The default gate names are generic. A bank must map them to its own approval steps.
 - The app is in English only.
+- The Developer User screen edits frameworks with three levels; other level counts, prototype types and gates are edited in `config/framework.json`.
 - The spreadsheet template needs a spreadsheet program that supports its formulas (for example a recent Excel or LibreOffice).

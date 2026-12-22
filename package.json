@@ -1,0 +1,56 @@
+{
+  "name": "gpf-sb",
+  "private": true,
+  "version": "0.4.0",
+  "description": "GPF-SB (Governed Prototyping Framework for Supervised Banks): choose the right prototype for a bank initiative from its risk and its main question.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:offline": "tsc -b && vite build --mode offline",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "validate-config": "node tools/validate-config.mjs",
+    "scan": "node tools/scan-sensitive.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "5.3.5",
+    "@radix-ui/react-radio-group": "1.5.6",
+    "@radix-ui/react-slot": "1.5.4",
+    "@radix-ui/react-tabs": "1.2.6",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.95.0",
+    "motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

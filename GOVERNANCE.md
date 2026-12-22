@@ -17,8 +17,8 @@ GPF-SB is maintained as a supporting tool by the **product groups and governance
 
 1. Open an issue that describes the change, why it is needed, and which part of the framework it affects. Do not include bank data or names.
 2. For a change to framework content, state the reasoning and any source (with a link) that supports it.
-3. Submit a pull request that updates `config/framework.json`, regenerates `app/framework.config.js`, updates the tests and docs, and adds a CHANGELOG entry.
-4. All checks must pass (validate-config, tests, scan-sensitive).
+3. Submit a pull request that updates `config/framework.json`, updates the tests and docs, and adds a CHANGELOG entry. The Developer User screen can produce the new `framework.json`.
+4. All checks must pass (typecheck, tests, validate-config, the sensitive-content scan, both builds and the dependency audit; see `.github/workflows/ci.yml`).
 5. A maintainer reviews and merges. In a bank's fork, the governance units approve changes to framework content before merge.
 
 ## Versioning

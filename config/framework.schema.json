@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-/config/framework.schema.json",
   "title": "GPF-SB framework configuration",
-  "description": "Developer template for GPF-SB. Cross-references (gate ids, prototype type ids, one advice cell per main question and level, one tier per level, exactly one control point recorded in the choice step) are checked by tools/validate-config.mjs, which implements every rule here.",
+  "description": "Developer template for GPF-SB. Cross-references (gate ids, prototype type ids, one advice cell per main question and level, one tier per level, exactly one control point recorded in the choice step) are checked by src/engine/validate.ts (run it with `npm run validate-config`), which implements every rule here.",
   "type": "object",
   "required": [
     "metadata",
@@ -254,6 +254,10 @@
                 "label": {
                   "type": "string",
                   "minLength": 1
+                },
+                "help": {
+                  "type": "string",
+                  "description": "Optional plain help text for this level, shown under its label."
                 }
               }
             }

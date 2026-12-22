@@ -33,8 +33,9 @@ import { inflateRawSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TERMS_FILE = '.sensitive-terms.local';
-const SKIP_DIRS = new Set(['.git', 'node_modules']);
-const TEXT_EXT = new Set(['.md', '.txt', '.json', '.js', '.mjs', '.cjs', '.html', '.css', '.yml', '.yaml', '.cff', '.xml', '.csv', '']);
+// Generated or local-only folders are not part of the repository and are skipped.
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'dist-offline', 'test-results', 'playwright-report', 'delivery', 'mockup']);
+const TEXT_EXT = new Set(['.md', '.txt', '.json', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.mts', '.html', '.css', '.svg', '.yml', '.yaml', '.cff', '.xml', '.csv', '']);
 const ZIP_EXT = new Set(['.xlsx', '.docx', '.pptx']);
 
 // Built-in checks. Each has a name and a global regular expression.

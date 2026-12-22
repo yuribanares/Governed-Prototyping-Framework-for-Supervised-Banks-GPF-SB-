@@ -1,79 +1,167 @@
 # GPF-SB: Governed Prototyping Framework for Supervised Banks
 
-> **Pre-release v0.3: under expert review. Not bank policy. Version 1.0 will be locked after expert acceptance.**
+> **App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
 
-GPF-SB helps a bank choose the right kind of prototype for a new initiative, see what the initiative's risk tier requires, and record the check that applies at each approval step from the prototype request to go-live. It was developed through doctoral research at Batangas State University on prototyping governance in a supervised bank.
+GPF-SB helps a bank choose the right kind of prototype for a new initiative. You describe the initiative, answer five questions about how risky it will be once live, and choose what the prototype must find out. GPF-SB then shows the advised prototype type, any allowed alternative, the data the prototype may use, what the risk tier requires, and the check at each approval step from the prototype request to go-live.
 
-The program has two parts:
+It has two modes:
 
-1. **A user application** (`app/`) that guides staff through the risk tier, the prototype choice and the control points, and produces a record of what was decided.
-2. **A developer template** (`config/framework.json`) in which a bank sets its own gates, risk levels, main questions, advice and control points.
+- **Framework User**: use the framework as it is.
+- **Developer User**: set your institution's own risk criteria, main questions, advice and tier requirements, then download them as `config/framework.json` for your own copy.
 
-It also includes a blank **Initiative Log** spreadsheet template (`templates/`) for keeping the step records in one place.
+![The start view](docs/images/01-start-desktop.png)
 
-## Quick start
+It stores and sends nothing. There is no server, login, cookie, browser storage or analytics. A record exists only as a file you download or print.
 
-1. Download the repository (on GitHub: **Code**, then **Download ZIP**) and unzip it.
-2. Open `app/index.html` in a modern browser (a recent Chrome, Edge, Firefox or Safari). No installation, server or internet connection is needed.
-3. Work through the seven steps: describe the initiative, answer the five risk questions, choose the main question, read the advice, record the prototype choice (control point CP0), fill the checklists for CP1 to CP6, and save the record as JSON or Markdown, or print it.
+## Contents
 
-Do not enter confidential details. Use short, generic titles, with no customer, product, partner, system or people names.
+1. [Try it now](#1-try-it-now)
+2. [Use it offline](#2-use-it-offline)
+3. [Framework User mode, step by step](#3-framework-user-mode-step-by-step)
+4. [Developer User mode, step by step](#4-developer-user-mode-step-by-step)
+5. [Use this repository as a template](#5-use-this-repository-as-a-template)
+6. [Run it on your computer](#6-run-it-on-your-computer)
+7. [Run it in GitHub Codespaces](#7-run-it-in-github-codespaces)
+8. [Tests and checks](#8-tests-and-checks)
+9. [How releases work](#9-how-releases-work)
+10. [Adoption cost, status, data, citation and licence](#10-adoption-cost-status-data-citation-and-licence)
 
-## What it does not do
+## 1. Try it now
 
-- **It stores and sends nothing.** There is no server, login, cookie, browser storage, analytics or network call; a Content Security Policy in the page blocks remote requests. A record exists only as a file you download or print. Closing the page discards everything.
-- **It is not bank policy.** It is a framework under expert review. Each adopting bank must make its own review, approval and regulatory assessment.
-- **It is provided "as is"**, without warranties or conditions of any kind, as stated in sections 7 and 8 of the Apache License 2.0. Each adopting bank is responsible for its own review.
-- **It is not proof of compliance.** The control points are mapped to areas of Bangko Sentral ng Pilipinas (BSP) regulation to show alignment with BSP expectations only.
-- **A record also includes the date and time it was made and the name of the configuration file in use.** Nothing else is added to what you type and the framework text.
-- **It holds no bank data.** The repository contains the framework, the app, the configuration template and a blank log template, and nothing else.
+Open **https://yuribanares.github.io/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-/** in a recent Chrome, Edge, Firefox or Safari.
 
-## What is inside
+This address works once GitHub Pages is turned on for the repository (Settings, Pages, Source: GitHub Actions). Every push to `main` then publishes the latest version there.
 
-| Path | What it is |
+## 2. Use it offline
+
+1. Open the repository's **Releases** page and choose the latest release.
+2. Under **Assets**, download `gpf-sb-offline.html`.
+3. Double-click the file. It opens in your browser and works with no internet connection, no installation and no server.
+
+The file holds the whole program, including its fonts. You can keep it on a shared drive.
+
+## 3. Framework User mode, step by step
+
+1. On the start view, choose **Framework User**.
+2. **Describe**: give the initiative a short, generic title. Do not enter confidential details: no customer, product, partner, system or people names. A description and "program or project" are optional.
+3. **Risk**: answer the five questions about the initiative as it will run when live, not about the prototype. The risk tier panel updates as you answer. The tier is the highest level reached on any question.
+4. **Main question**: choose what the prototype must mainly find out (value, usability, workflow, technical feasibility or integration).
+5. **Your prototype**: read the advised prototype type and why it fits, any allowed alternative, the data the prototype may use, and what the tier requires. Open **Next steps at each approval step** to see the check at each step (CP0 to CP6) and the BSP area it supports.
+6. Save the record with **Download Markdown**, **Download JSON** or **Print or save as PDF**. The record holds only what you entered, the advice, the date, and the versions of the app and of the framework content.
+7. **Start over** clears everything. Closing the page also discards everything.
+
+![The risk step with the live tier panel](docs/images/03-risk-desktop.png)
+
+![The result](docs/images/05-result-desktop.png)
+
+## 4. Developer User mode, step by step
+
+1. On the start view, choose **Developer User**. You start from the GPF-SB defaults. To continue earlier work, choose **Import framework.json**; the file is checked first, and any problems are listed without changing your work.
+2. Edit in the tabs:
+   - **Risk criteria**: add, remove, rename and reorder criteria; edit each criterion's question, and the label and optional help text of each of its three levels. The number of levels stays at three.
+   - **Main questions**: add, remove, rename, reorder and edit the help text. A new question adds an empty row to the advice table.
+   - **Advice table**: for every main question and level, choose the advised prototype type, an optional alternative, and the data rule. Empty or incomplete cells are flagged.
+   - **Tier requirements**: edit what each tier requires and when it applies.
+   - **Preview and export**: name and version your framework and see every problem in one list.
+3. Fix every **error**. Errors block preview and download; **warnings** do not.
+4. Choose **Preview as Framework User** to run the wizard with your edited framework. Choose **Back to Developer User** in the top bar when you are done.
+5. Choose **Download framework.json**.
+6. **Reset to the GPF-SB defaults** discards your edits. Your work lives only in the page; you are warned before leaving the page or importing over edits you have not downloaded.
+
+Prototype types (M1 to M5) and the approval steps (gates) are not edited in the app. Change them in `config/framework.json` (see [docs/HOW_TO_FORK.md](docs/HOW_TO_FORK.md)).
+
+![The advice table with a new main question flagged](docs/images/10-developer-advice-flagged-desktop.png)
+
+## 5. Use this repository as a template
+
+1. On GitHub, choose **Use this template**, then **Create a new repository**. (This button appears once the repository is marked as a template in Settings, General.)
+2. In your copy, adapt the framework in one of two ways:
+   - in the app's Developer User mode, then download `framework.json` and replace `config/framework.json` with it; or
+   - by editing `config/framework.json` directly. This is the only way to change prototype types and gates.
+3. Run `npm ci`, then `npm run validate-config` and `npm test` (see section 8). Update the expected values in `tests/engine.test.ts` if you changed the advice table, so the tests describe your version.
+4. List your private terms in `.sensitive-terms.local` and run `npm run scan -- --require-terms` before you publish.
+5. Turn on GitHub Pages (Settings, Pages, Source: GitHub Actions) to publish your copy.
+
+Keep the `LICENSE` and `NOTICE` files and state your changes, as the Apache License 2.0 requires. Full guide: [docs/HOW_TO_FORK.md](docs/HOW_TO_FORK.md).
+
+## 6. Run it on your computer
+
+You need Node.js 20.19 or later (check with `node -v`).
+
+```
+npm ci
+npm run dev
+```
+
+Then open the address it prints (usually http://localhost:5173). The page reloads as you edit.
+
+- `npm run build` makes the web version in `dist/`; `npm run preview` serves it at http://localhost:4173 so you can try the production build.
+- `npm run build:offline` makes `dist-offline/gpf-sb-offline.html`.
+
+## 7. Run it in GitHub Codespaces
+
+1. On the repository page, choose **Code**, then the **Codespaces** tab, then **Create codespace on main**.
+2. When the terminal is ready, check the Node.js version with `node -v`. It must be 20.19 or later; if it is older, run `nvm install 22` first. Then run:
+   ```
+   npm ci
+   npm run dev
+   ```
+3. Open the **Ports** tab and open the forwarded port **5173** in your browser.
+
+## 8. Tests and checks
+
+| Command | What it does |
 |---|---|
-| `app/` | The user application (`index.html`, `app.js`, `engine.js`, `styles.css`, and the generated `framework.config.js`). |
-| `config/framework.json` | The developer template and single source of truth for the framework. |
-| `config/framework.schema.json` | A JSON Schema describing the configuration. |
-| `tools/validate-config.mjs` | Validates the configuration and regenerates `app/framework.config.js`. |
-| `tools/scan-sensitive.mjs` | Checks the repository for emails, phone numbers, long numbers, secrets and private terms before publishing. |
-| `tests/` | Automated tests (`node --test`). |
-| `templates/Initiative_Log_template.xlsx` | A blank Initiative Log with formulas, drop-down lists and an agreement check. |
-| `docs/` | [The framework](docs/FRAMEWORK.md), [how to fork](docs/HOW_TO_FORK.md) and [status](docs/STATUS.md). |
+| `npm run typecheck` | Checks the TypeScript code. |
+| `npm test` | Runs the unit tests (vitest): the tier rule, every advice cell, invalid configurations, the scanner, Developer User edits and the record builders. |
+| `npm run validate-config` | Validates `config/framework.json` with the same engine the app uses. Add a path to check another file. |
+| `npm run scan` | Scans the repository for emails, phone numbers, long numbers, secrets and your private terms. |
+| `npm run e2e` | Browser tests (Playwright) of both builds; run `npm run build` and `npm run build:offline` first. Needs `npx playwright install chromium` once. |
 
-## How to fork and adapt
+Every pull request and push to `main` runs the checks in `.github/workflows/ci.yml`, including the browser tests.
 
-A bank can make its own copy (a fork) and set its own gate names, risk levels, main questions, advice and control points by editing `config/framework.json`, then running:
+## 9. How releases work
 
-```
-node tools/validate-config.mjs
-node --test
-node tools/scan-sensitive.mjs
-```
+- **The web version** is published by `.github/workflows/pages.yml` on every push to `main`, once GitHub Pages is turned on (Settings, Pages, Source: GitHub Actions).
+- **The offline file** is attached to releases by `.github/workflows/release.yml`:
+  1. A maintainer creates a release on GitHub (Releases, Draft a new release), with a new tag such as `v0.4.0`, and publishes it. Drafts for expert review are marked as pre-releases.
+  2. The workflow builds `gpf-sb-offline.html` and attaches it to that release under **Assets**, within a few minutes.
+  3. If a `v*` tag is pushed without a release, the workflow creates a **draft** pre-release with the file attached, for a maintainer to check and publish.
+- The workflow never publishes a release by itself. Only one run per tag works at a time, so a release that fires two events still gets one file.
+- Version numbers follow [GOVERNANCE.md](GOVERNANCE.md). The app and the framework content have separate versions: this release is app 0.4.0 with framework content 0.3.0.
 
-Node.js 20 or later is needed for these tools only; the app itself needs just a browser. A forked `framework.json` can also be tried in the app without any tools, with **Load another config**. See [docs/HOW_TO_FORK.md](docs/HOW_TO_FORK.md).
+## 10. Adoption cost, status, data, citation and licence
 
-## Adoption cost
+### Adoption cost
 
-There is no license fee. For a bank that forks the program onto its own servers or cloud:
+There is no licence fee. For a bank that adopts the program on its own servers or cloud:
 
 **Adoption cost = Setup + (Hosting + Maintenance) x Months**
 
 - **Setup** is the one-time staff time to install, configure and security-test the program, including setting the bank's own risk levels and main questions.
-- **Hosting** is the monthly server or cloud cost (it can be zero if staff open the app from their own computers).
+- **Hosting** is the monthly server or cloud cost. It can be zero if staff use the offline file.
 - **Maintenance** is the monthly staff time for updates and support.
 - Staff time is valued at the bank's own rates. The cost of building each prototype stays within that initiative's own budget.
 
-## How to cite
+### Draft status and the version 1.0 lock
 
-Please cite the software as below. The machine-readable details, including the related dissertation proposal, are in [CITATION.cff](CITATION.cff) (on GitHub, use **Cite this repository**).
+Versions 0.x are drafts for expert review and may change. **Version 1.0.0 will be locked after expert acceptance.** After that, the framework content changes only through the process in [GOVERNANCE.md](GOVERNANCE.md), and every change gets a new version. The framework content in this release is still version 0.3.0; version 0.4.0 changes the program only. See [docs/STATUS.md](docs/STATUS.md).
 
-- Bañares, U. A. C. (2026). *GPF-SB: Governed Prototyping Framework for Supervised Banks* (Version 0.3.0) [Computer software]. https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-
+### No data, and "as is"
 
-## License
+- It holds no bank data and stores or sends nothing (see [SECURITY.md](SECURITY.md)).
+- It is not bank policy. Each adopting bank makes its own review, approval and regulatory assessment.
+- The mapping of control points to Bangko Sentral ng Pilipinas (BSP) areas shows alignment with BSP expectations; it is not proof of compliance.
+- It is provided "as is", without warranties or conditions of any kind, as stated in sections 7 and 8 of the Apache License 2.0.
 
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). You may use, adapt and redistribute the program without a fee, provided the license and notices are kept and changes are stated.
+### How to cite
 
-## Acknowledgement
+Bañares, U. A. C. (2026). *GPF-SB: Governed Prototyping Framework for Supervised Banks* (Version 0.4.0) [Computer software]. https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-
 
-This program was developed through doctoral research at Batangas State University on prototyping governance in a supervised bank. It releases the framework as an open, forkable program so that other banks can review, adapt and evaluate it. See also [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+Machine-readable details are in [CITATION.cff](CITATION.cff) (on GitHub, use **Cite this repository**).
+
+### Licence
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The bundled Google Sans Flex font is under the SIL Open Font License 1.1. Dependencies and their licences: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+
+GPF-SB was developed independently as doctoral research at Batangas State University. See also [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
