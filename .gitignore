@@ -6,7 +6,18 @@
 gpfsb-record-*.json
 gpfsb-record-*.md
 
+# Dependencies and build output
+node_modules/
+dist/
+dist-offline/
+test-results/
+playwright-report/
+
+# Local working folders (not part of the repository)
+delivery/
+mockup/
+
 # Editor and system files
 .DS_Store
 Thumbs.db
-node_modules/
+*.local
