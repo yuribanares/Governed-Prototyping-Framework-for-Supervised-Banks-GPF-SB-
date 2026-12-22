@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/*
+  Google Sans Flex (SIL OFL 1.1), bundled from npm; nothing is fetched at run
+  time. Only the Latin file is used (the interface is in English; it covers
+  Latin-1, so names such as Bañares render). This keeps the offline file small.
+*/
+@font-face {
+  font-family: "Google Sans Flex Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/*
+  GPF-SB v0.4 tokens: green product shell.
+  Depth comes from tone and soft shadow, never from lines.
+  Contrast (WCAG AA) checked for every text pair in use:
+    ink #1F1F1F on chip 14.5:1; ink-muted #444746 on chip 8.3:1;
+    ink-quiet #6B6B6B on chip 4.7:1, on canvas 5.0:1;
+    link #0B6B3A on white 6.6:1, on canvas 6.3:1, on selected 5.9:1;
+    black on primary #A8E6C1 14.8:1.
+  tier-1 #2E8B57 is used only for large figures and graphics (4.3:1 on white).
+*/
+@theme {
+  --color-primary: #a8e6c1;
+  --color-primary-hover: #93ddb1;
+  --color-link: #0b6b3a;
+  --color-glow: #c9f2d9;
+  --color-glow-fade: #f3faf6;
+  --color-canvas: #faf9f9;
+  --color-surface: #ffffff;
+  --color-chip: #f2f0f0;
+  --color-chip-hover: #e9e6e6;
+  --color-selected: #e6f6ec;
+  --color-ring-green: #2e8b57;
+  --color-ink: #1f1f1f;
+  --color-ink-muted: #444746;
+  --color-ink-quiet: #6b6b6b;
+  --color-off: #e4e2e2;
+  --color-tier-1: #2e8b57;
+  --color-tier-2: #1e6b45;
+  --color-tier-3: #0f4d33;
+  /* Issue colours for the Developer User checks (AA on white and on their wash). */
+  --color-error: #b3261e;
+  --color-error-wash: #fcefee;
+  --color-warn: #7a4a00;
+  --color-warn-wash: #fff4e0;
+
+  --font-sans: "Google Sans Flex Variable", "Google Sans Flex", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-1: 0 0 20px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 8px -2px rgba(0, 0, 0, 0.16);
+  --shadow-lift: 0 4px 14px -4px rgba(0, 0, 0, 0.14);
+
+  --radius-tile: 20px;
+  --radius-card: 28px;
+  --radius-task: 32px;
+  --radius-hero: 40px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Type scale from the approved spec. Light, modest; no uppercase, tracking or italics. */
+@utility text-display {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 320;
+}
+@utility text-heading {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 350;
+}
+@utility text-body-lg {
+  font-size: 17px;
+  line-height: 24px;
+}
+@utility text-body {
+  font-size: 15px;
+  line-height: 20px;
+}
+@utility text-button {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+@utility text-label {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 400;
+}
+@utility text-label-strong {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 540;
+}
+
+/* shadcn/ui semantic tokens mapped onto the palette */
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --muted-foreground: var(--color-ink-muted);
+  --ring: var(--color-link);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 20px;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* One focus treatment: a 2px deep-green ring, offset from the element. */
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+/* Hover lift for tiles and cards (transform only, 150ms). Off when motion is reduced. */
+@utility lift {
+  transition:
+    transform 150ms var(--ease-out-soft),
+    box-shadow 150ms var(--ease-out-soft),
+    background-color 180ms var(--ease-out-soft);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+/* Print or save as PDF: only the record, in black on white. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-flat {
+    box-shadow: none !important;
+    background: #fff !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  * {
+    color: #000 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
+
+/* Chevron for native selects, drawn with a CSS gradient (no image, no data: URL). */
+.select-chevron {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-ink-muted) 50%),
+    linear-gradient(135deg, var(--color-ink-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
