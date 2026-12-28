@@ -72,17 +72,17 @@ export function StepLayout({
   const twoCol = Boolean(aside);
   return (
     <>
-      <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-8 pt-4 sm:px-8 lg:pt-6">
+      <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-8 pt-4 sm:px-8 lg:pt-6 print:p-0">
         <WizardStepper current={step} within={within} className="no-print mx-auto max-w-[960px] xl:max-w-none" />
 
-        <div className={cn("mt-6 grid justify-center gap-5 sm:mt-6", twoCol && "xl:grid-cols-[minmax(0,1fr)_372px]")}>
+        <div className={cn("mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 print:mt-0 print:block", twoCol && "xl:grid-cols-[minmax(0,1fr)_372px]")}>
           <div
             className={cn(
               "print-flat mx-auto w-full rounded-[32px] bg-surface px-5 py-7 shadow-2 sm:px-8 sm:py-8",
               wide ? "max-w-[960px]" : "max-w-[760px]",
             )}
           >
-            <header>
+            <header className={quietTitle ? "no-print" : undefined}>
               <h1
                 tabIndex={-1}
                 data-autofocus

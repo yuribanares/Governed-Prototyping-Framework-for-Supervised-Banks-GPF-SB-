@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useMemo } from "react";
-import { FileDown, FileJson, Printer, RotateCcw } from "lucide-react";
+import { FileDown, FileJson, Printer, RotateCcw, Shuffle } from "lucide-react";
 import * as m from "motion/react-m";
 import { PrototypeDrawing } from "@/components/framework/PrototypeDrawing";
 import { TypeName } from "@/components/framework/TypeName";
@@ -9,19 +9,14 @@ import { app } from "@/content/app";
 import { buildRecord, getAdvice, recordDisclaimers, recordFileName, recordToJson, recordToMarkdown, versionLabel } from "@/engine";
 import { downloadText } from "@/lib/download";
 import { useRise } from "@/lib/motion";
-import { navigate, routes } from "@/lib/router";
+import { href, navigate, routes } from "@/lib/router";
 import { useFramework } from "@/state/framework-context";
 import { useWizard } from "@/state/wizard-context";
+import { MissingAnswers } from "./MissingAnswers";
 import { PrintRecord } from "./PrintRecord";
 import { ResultTabs } from "./ResultTabs";
 import { StepLayout } from "./StepLayout";
 import { tierView } from "./tier-view";
-
-const STEP_OF: [RegExp, string][] = [
-  [/step 1/, routes.userDescribe],
-  [/step 2/, routes.userRisk],
-  [/step 3/, routes.userQuestion],
-];
 
 /** Framework User, step 4 of 4: the advised prototype and what follows. */
 export function ResultStep() {
@@ -49,25 +44,7 @@ export function ResultStep() {
     if (problems.length === 0 && !createdAt) setCreatedAt(new Date().toISOString());
   }, [problems.length, createdAt, setCreatedAt]);
 
-  if (problems.length > 0) {
-    return (
-      <StepLayout step={4} title="Your prototype" intro={<p className="mt-4 text-body-lg text-ink-muted">A few answers are still needed first.</p>}>
-        <ul className="mt-8 space-y-2">
-          {problems.map((p) => {
-            const to = STEP_OF.find(([re]) => re.test(p))?.[1] ?? routes.userDescribe;
-            return (
-              <li key={p}>
-                <a href={`#${to}`} className="lift flex items-center justify-between gap-4 rounded-[20px] bg-chip px-5 py-4 text-body text-ink">
-                  {p}
-                  <span className="text-button text-link">Go there</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </StepLayout>
-    );
-  }
+  if (problems.length > 0) return <MissingAnswers title="Your prototype" />;
 
   const advice = getAdvice(config, wiz.mainQuestion!, view.tier!.level)!;
   const question = config.mainQuestions.find((q) => q.id === wiz.mainQuestion)!;
@@ -113,6 +90,12 @@ export function ResultStep() {
         <ResultTabs cfg={config} answers={wiz.risk} record={record} advice={advice} question={question} tier={tier} />
 
         <div className="mt-7 flex flex-wrap items-center gap-2">
+          <Button asChild>
+            <a href={href(routes.userWhatIf)}>
+              <Shuffle aria-hidden="true" />
+              What if?
+            </a>
+          </Button>
           <Button variant="chip" onClick={() => window.print()}>
             <Printer aria-hidden="true" />
             Print or save as PDF
@@ -125,16 +108,16 @@ export function ResultStep() {
             <FileJson aria-hidden="true" />
             Download JSON
           </Button>
-          <Button variant="ghost" onClick={startOver} className="sm:ml-auto">
-            <RotateCcw aria-hidden="true" />
-            Start over
-          </Button>
         </div>
+        <Button variant="ghost" onClick={startOver} className="-ml-3 mt-1">
+          <RotateCcw aria-hidden="true" />
+          Start over
+        </Button>
       </div>
 
-      <PrintRecord cfg={config} record={record} advice={advice} question={question} tier={tier} />
+      <PrintRecord cfg={config} answers={wiz.risk} record={record} advice={advice} question={question} tier={tier} />
 
-      <p className="mt-6 text-label text-ink-quiet">{versionLabel(app.version, config)}</p>
+      <p className="no-print mt-2 text-label text-ink-quiet">{versionLabel(app.version, config)}</p>
       <details className="no-print text-label text-ink-quiet">
         <summary className="flex min-h-11 w-fit cursor-pointer items-center text-link underline underline-offset-2">Read the full notices</summary>
         <ul className="max-w-[90ch] space-y-1">

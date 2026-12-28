@@ -31,8 +31,15 @@ test("reduced motion: no transforms run", async ({ app, page }) => {
   await app.runFlow("Example", [1, 2, 3, 1, 1], /^Value/);
   await page.waitForTimeout(800);
   await app.tab("What happens next");
+  await app.next("Next step");
   await app.tab("Why this one");
   await page.getByRole("link", { name: "Change the main question" }).click();
+  await page.waitForTimeout(500);
+  await app.next("See my prototype");
+  await page.getByRole("link", { name: "What if?" }).click();
+  await page.waitForTimeout(500);
+  await page.getByRole("radio").first().click();
+  await page.getByRole("link", { name: "Advice table" }).click();
   await page.waitForTimeout(500);
   const changed = await page.evaluate(() => (window as unknown as { __changed: string[] }).__changed);
   expect(changed).toEqual([]);

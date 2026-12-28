@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as Tabs from "@radix-ui/react-tabs";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Table2 } from "lucide-react";
 import { PrototypeDrawing } from "@/components/framework/PrototypeDrawing";
 import { RiskBars } from "@/components/framework/RiskBars";
 import { TypeName } from "@/components/framework/TypeName";
 import { Button } from "@/components/ui/button";
-import { nextSteps, tierReason, type Advice, type Answers, type Framework, type InitiativeRecord, type MainQuestion, type Tier } from "@/engine";
+import { tierReason, type Advice, type Answers, type Framework, type InitiativeRecord, type MainQuestion, type Tier } from "@/engine";
 import { href, routes } from "@/lib/router";
+import { ApprovalPath } from "./ApprovalPath";
 
 const TABS = [
   { value: "why", label: "Why this one" },
@@ -67,12 +68,20 @@ export function ResultTabs({
                 </dd>
               </div>
             </dl>
-            <Button variant="chip" asChild className="mt-5">
-              <a href={href(routes.userQuestion)}>
-                <ChevronLeft aria-hidden="true" className="-ml-1.5" />
-                Change the main question
-              </a>
-            </Button>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button variant="chip" asChild>
+                <a href={href(routes.userQuestion)}>
+                  <ChevronLeft aria-hidden="true" className="-ml-1.5" />
+                  Change the main question
+                </a>
+              </Button>
+              <Button variant="chip" asChild>
+                <a href={href(routes.advice)}>
+                  <Table2 aria-hidden="true" />
+                  See the advice table
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </Tabs.Content>
@@ -112,17 +121,8 @@ export function ResultTabs({
       <Tabs.Content value="next" className={panel}>
         <h3 className="text-body font-[540] text-ink">What {tier.name} requires</h3>
         <p className="mt-1 text-body-lg text-ink">{tier.requires}</p>
-        <h3 className="mt-6 text-body font-[540] text-ink">The check at each approval step</h3>
-        <ol className="mt-2 divide-y divide-chip-hover">
-          {nextSteps(cfg).map((s) => (
-            <li key={s.id} className="grid gap-x-6 py-3 sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
-              <p className="text-body font-[540] text-ink">
-                {s.gate} <span className="text-label font-normal text-ink-muted">({s.id})</span>
-              </p>
-              <p className="text-body text-ink">{s.check}</p>
-            </li>
-          ))}
-        </ol>
+        <h3 className="mb-3 mt-6 text-body font-[540] text-ink">From the request to going live</h3>
+        <ApprovalPath cfg={cfg} kind={record.initiative.kind} />
       </Tabs.Content>
     </Tabs.Root>
   );

@@ -6,6 +6,30 @@ All notable changes are recorded here. Versions follow [Semantic Versioning](htt
 
 Version 0.x releases are drafts for expert review and may change. **Version 1.0.0 will be locked after expert acceptance** of the framework. After the lock, the framework content (risk criteria and cut-offs, tier rule, advice table and control points) changes only through the process in [GOVERNANCE.md](GOVERNANCE.md), and any change to it needs a new major or minor version as described there.
 
+## [0.5.0] - 2026-12-28 (draft pre-release)
+
+Status: App v0.5.0 (draft). Framework content v0.3.1. Under expert review. Not bank policy. The framework content is unchanged from version 0.4.1.
+
+### Added
+
+- Home: three made-up ideas that show their tier and advised prototype at once. One button opens the example in the full wizard.
+- Risk step: one bar per criterion. The highest bar sets the tier, and a sentence says why.
+- Result: a large result with a drawing, and three tabs: Why this one, What you may use, and What happens next.
+- What happens next: a path to step through, from the request to going live. Each stop shows its check and the rule it supports. CP6 is marked as for projects only.
+- What if: change one answer and see the old and new advice side by side, with each difference marked. The user's own answers and record do not change.
+- Advice table page: pointing at, focusing or tapping a cell highlights its row and column and explains it in one sentence. On a phone it shows one tier at a time.
+- Developer User: a box that says which of six made-up examples would get different advice because of the edits.
+
+### Changed
+
+- Printing gives a clean one-page summary with the draft notice, in place of the full record. The full record is still available as Markdown and JSON.
+- Records say when an approval step is for projects only. Each next step in the JSON record has a new `applies` field.
+- Body text is at least 16px, buttons and icons are at least 44px tall, and motion lasts at most 350ms. The green glow behind the page is gone.
+
+### Fixed
+
+- Developer User no longer scrolls sideways on a phone.
+
 ## [0.4.1] - 2026-12-28 (draft pre-release)
 
 Status: App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.

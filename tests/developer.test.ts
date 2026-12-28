@@ -147,7 +147,7 @@ describe("import", () => {
 
 describe("record builders", () => {
   const state = {
-    appVersion: "0.4.1",
+    appVersion: "0.5.0",
     now: "2026-12-22T08:00:00.000Z",
     initiative: { title: "  Staff leave-request form  ", description: "Made-up example.", kind: "Program" as const },
     answers: { audience: 1, customerData: 1, money: 1, sharing: 1, systems: 1 },
@@ -161,7 +161,7 @@ describe("record builders", () => {
     expect(record.initiative).toEqual({ title: "Staff leave-request form", description: "Made-up example.", kind: "Program" });
     expect(record.advice).toEqual({ advised: { id: "M3", name: "Low-code or no-code build" }, alternative: null, dataRule: CONFIG.advice.workflow!["1"]!.dataRule });
     expect(record.nextSteps.map((s) => s.id)).toEqual(["CP0", "CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]);
-    expect(record.nextSteps[0]).toEqual({ id: "CP0", gate: "Prototype request", check: CONFIG.controlPoints[0]!.check, bspArea: "Customer data protection", bspReferences: ["Data Privacy Act of 2012 (Republic Act No. 10173)"] });
+    expect(record.nextSteps[0]).toEqual({ id: "CP0", gate: "Prototype request", applies: "yes", check: CONFIG.controlPoints[0]!.check, bspArea: "Customer data protection", bspReferences: ["Data Privacy Act of 2012 (Republic Act No. 10173)"] });
   });
 
   test("JSON and Markdown exports and file names", () => {
@@ -179,7 +179,7 @@ describe("record builders", () => {
 
 describe("framework status in records", () => {
   const state = {
-    appVersion: "0.4.1",
+    appVersion: "0.5.0",
     now: "2026-12-22T08:00:00.000Z",
     initiative: { title: "Example", description: "", kind: "" as const },
     answers: { audience: 1, customerData: 1, money: 1, sharing: 1, systems: 1 },
@@ -191,7 +191,7 @@ describe("framework status in records", () => {
     const old = CONFIG.metadata.status;
     const c = updateMetadata(CONFIG, { status: "Approved for trial use in our bank." });
     const md = markdown(c);
-    expect(md).toContain("> App v0.4.1 (draft). Framework content v0.3.1. Approved for trial use in our bank.");
+    expect(md).toContain("> App v0.5.0 (draft). Framework content v0.3.1. Approved for trial use in our bank.");
     expect(md).not.toContain(old);
     expect(buildRecord(c, state).record.framework.status).toBe("Approved for trial use in our bank.");
   });

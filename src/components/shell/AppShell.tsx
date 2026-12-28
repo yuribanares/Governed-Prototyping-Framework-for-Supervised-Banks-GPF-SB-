@@ -7,7 +7,6 @@ import { app } from "@/content/app";
 import { versionLabel } from "@/engine";
 import { navigate, routes } from "@/lib/router";
 import { useFramework } from "@/state/framework-context";
-import { easeOutSoft } from "@/lib/motion";
 import type { RoutePath } from "@/lib/router";
 import { RailContent } from "./RailContent";
 import { locationLabel } from "./nav";
@@ -19,7 +18,7 @@ function DraftChip({ className = "" }: { className?: string }) {
   const { config } = useFramework();
   return (
     <p className={`inline-flex min-h-8 items-center gap-2 rounded-full bg-chip px-3.5 py-1 text-label text-ink-muted max-lg:rounded-[18px] ${className}`}>
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-tier-1" />
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-tier-1" />
       {versionLabel(app.version, config)}
     </p>
   );
@@ -40,15 +39,13 @@ export function AppShell({ path, children }: { path: RoutePath; children: ReactN
   const sheetTitle = useId();
 
   return (
-    <div className="flex min-h-dvh">
+    <div className="flex min-h-dvh print:block print:min-h-0">
       {/* Wide screens: the rail */}
-      <m.aside
+      <aside
         id="rail"
         aria-label="Main navigation"
         className="no-print sticky top-0 hidden h-dvh shrink-0 flex-col overflow-hidden bg-surface shadow-1 lg:flex"
-        initial={false}
-        animate={{ width: collapsed ? RAIL_SHUT : RAIL_OPEN }}
-        transition={{ duration: 0.24, ease: easeOutSoft }}
+        style={{ width: collapsed ? RAIL_SHUT : RAIL_OPEN }}
       >
         <div className="flex h-16 shrink-0 items-center gap-1 px-3">
           <button
@@ -74,7 +71,7 @@ export function AppShell({ path, children }: { path: RoutePath; children: ReactN
         <div className="mt-2 min-h-0 flex-1">
           <RailContent path={path} collapsed={collapsed} />
         </div>
-      </m.aside>
+      </aside>
 
       <div className="relative isolate flex min-w-0 flex-1 flex-col">
         {/* Top bar */}

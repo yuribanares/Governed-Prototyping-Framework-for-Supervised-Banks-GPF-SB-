@@ -40,7 +40,7 @@ test("result: tabs, downloads, print and start over", async ({ app, page }) => {
   await expect(panel).toContainText("made-up or masked data only");
   await expect(panel).toContainText("Masked data is real data with identifying details hidden.");
   await page.keyboard.press("ArrowRight");
-  for (const cp of ["CP0", "CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]) await expect(panel).toContainText(cp);
+  await expect(panel).toContainText("CP0");
   await expect(panel).toHaveCount(1);
   // Read-only: no form fields on the result.
   await expect(page.locator("main input, main textarea, main select")).toHaveCount(0);
@@ -51,9 +51,9 @@ test("result: tabs, downloads, print and start over", async ({ app, page }) => {
   const record = JSON.parse(await (await import("node:fs/promises")).readFile((await json.path())!, "utf8"));
   expect(Object.keys(record)).toEqual(["recordType", "app", "framework", "createdAt", "initiative", "risk", "mainQuestion", "advice", "nextSteps"]);
   expect(record.advice.advised.id).toBe("M3");
-  expect(record.app.version).toBe("0.4.1");
+  expect(record.app.version).toBe("0.5.0");
   expect(record.framework.version).toBe("0.3.1");
-  await expect(page.getByText("App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.").first()).toBeVisible();
+  await expect(page.getByText("App v0.5.0 (draft). Framework content v0.3.1. Under expert review. Not bank policy.").first()).toBeVisible();
   await expect(page.getByText(/Pre-release v0\.3/)).toHaveCount(0);
 
   await page.evaluate(() => {
@@ -64,12 +64,11 @@ test("result: tabs, downloads, print and start over", async ({ app, page }) => {
   expect(await page.evaluate(() => (window as unknown as { __printed: boolean }).__printed)).toBe(true);
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("navigation", { name: "Modes" })).toBeHidden();
-  // On paper the whole record appears, not only the open tab.
+  // On paper a one-page summary appears, not only the open tab.
   const paper = page.locator("[data-print-record]");
   await expect(paper).toBeVisible();
-  for (const text of ["Low-code or no-code build (M3)", "CP0", "CP6", "BSP area: Audit and operational resilience", "Provided \"as is\""]) await expect(paper).toContainText(text);
+  for (const text of ["Draft. App v0.5.0 (draft).", "Not bank policy.", "Low-code or no-code build", "CP0", "CP6", "Only the product owner's recorded self-check.", "Provided \"as is\""]) await expect(paper).toContainText(text);
   await expect(page.getByRole("tablist")).toBeHidden();
-  await expect(page.getByText("Under expert review. Not bank policy.").last()).toBeVisible();
   await page.emulateMedia({ media: "screen" });
 
   await page.getByRole("button", { name: "Start over" }).click();

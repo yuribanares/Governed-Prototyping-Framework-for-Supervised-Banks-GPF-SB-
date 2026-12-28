@@ -3,6 +3,7 @@ import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, useReducedMoti
 import * as m from "motion/react-m";
 import { AppShell } from "@/components/shell/AppShell";
 import { DeveloperScreen } from "@/features/developer/DeveloperScreen";
+import { AdvicePage } from "@/features/advice/AdvicePage";
 import { AboutPage } from "@/features/info/AboutPage";
 import { HowToPage } from "@/features/info/HowToPage";
 import { StartScreen } from "@/features/start/StartScreen";
@@ -10,6 +11,7 @@ import { DescribeStep } from "@/features/user/DescribeStep";
 import { QuestionStep } from "@/features/user/QuestionStep";
 import { ResultStep } from "@/features/user/ResultStep";
 import { RiskStep } from "@/features/user/RiskStep";
+import { WhatIfStep } from "@/features/user/WhatIfStep";
 import { stepVariants } from "@/lib/motion";
 import { routeIndex, routes, useHashRoute, type RoutePath } from "@/lib/router";
 import { DeveloperProvider } from "@/state/developer-context";
@@ -26,6 +28,10 @@ function Screen({ path }: { path: RoutePath }) {
       return <QuestionStep />;
     case routes.userPrototype:
       return <ResultStep />;
+    case routes.userWhatIf:
+      return <WhatIfStep />;
+    case routes.advice:
+      return <AdvicePage />;
     case routes.developer:
       return <DeveloperScreen />;
     case routes.about:

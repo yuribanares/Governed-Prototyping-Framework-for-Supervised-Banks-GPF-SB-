@@ -9,7 +9,7 @@ import { TypeName } from "@/components/framework/TypeName";
 import { TierName } from "@/components/framework/TierName";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { examples } from "@/content/examples";
+import { demoExamples as examples } from "@/content/examples";
 import { computeTier, getAdvice } from "@/engine";
 import { easeOutSoft } from "@/lib/motion";
 import { navigate, routes } from "@/lib/router";

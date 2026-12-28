@@ -21,6 +21,7 @@ for (const [size, viewport] of sizes) {
     for (const [hash, label] of [
       ["#/", "start"],
       ["#/use/describe", "describe"],
+      ["#/advice-table", "advice table"],
       ["#/about", "about"],
       ["#/how-to-use", "how to use"],
     ] as const) {
@@ -44,6 +45,12 @@ for (const [size, viewport] of sizes) {
         await app.tab(tab);
         await audit(page, `result, ${tab}`);
       }
+      await page.getByRole("link", { name: "What if?" }).click();
+      await page.getByLabel("Answer to change").selectOption({ label: "Main question" });
+      await page.getByRole("radio", { name: /^Workflow/ }).click();
+      await audit(page, "what if");
+      await app.go("#/advice-table");
+      await audit(page, "advice table with a result");
     });
 
     test(`axe, ${size}: every Developer User tab, with an open item and an error`, async ({ app, page }) => {
@@ -51,9 +58,14 @@ for (const [size, viewport] of sizes) {
       await page.getByRole("button", { name: "Who uses it", exact: false }).first().click();
       for (const tab of ["Risk criteria", "Main questions", "Advice table", "Tier requirements", "Preview and export"]) {
         await page.getByRole("tab", { name: new RegExp(tab) }).click();
-        if (tab === "Main questions") await page.getByRole("button", { name: "Add a main question" }).click();
+        if (tab === "Main questions") {
+          await page.getByRole("button", { name: "Add a main question" }).click();
+          await page.getByRole("button", { name: "Remove Value" }).click();
+        }
         await audit(page, `developer ${tab}`);
       }
+      await page.getByRole("button", { name: "Show what changes" }).click();
+      await audit(page, "developer, what changes");
     });
   });
 }

@@ -1,7 +1,7 @@
 {
   "name": "gpf-sb",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "GPF-SB (Governed Prototyping Framework for Supervised Banks): choose the right prototype for a bank initiative from its risk and its main question.",
   "license": "Apache-2.0",
   "type": "module",

@@ -10,6 +10,8 @@ import { lintConfig, makeId, renameCriterionId, renameMainQuestionId, type Frame
  */
 interface DeveloperState {
   draft: Framework;
+  /** What the current edits started from: the defaults or the imported file. */
+  base: Framework;
   update: (fn: (cfg: Framework) => Framework) => void;
   /** Replace the working copy (import or reset) and mark it as saved. */
   replace: (cfg: Framework, sourceName: string) => void;
@@ -32,6 +34,7 @@ const Ctx = createContext<DeveloperState | null>(null);
 
 export function DeveloperProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<Framework>(() => structuredClone(defaultConfig));
+  const [base, setBase] = useState<Framework>(defaultConfig);
   const [saved, setSaved] = useState<string>(() => JSON.stringify(defaultConfig));
   const [sourceName, setSourceName] = useState("GPF-SB defaults");
   const [tab, setTab] = useState("criteria");
@@ -52,10 +55,12 @@ export function DeveloperProvider({ children }: { children: ReactNode }) {
     const issues = lintConfig(draft, defaultConfig);
     return {
       draft,
+      base,
       update: (fn) => setDraft((d) => fn(d)),
       replace: (cfg, name) => {
         setAutoIds(new Set());
         setDraft(structuredClone(cfg));
+        setBase(structuredClone(cfg));
         setSaved(JSON.stringify(cfg));
         setSourceName(name);
       },
@@ -81,7 +86,7 @@ export function DeveloperProvider({ children }: { children: ReactNode }) {
         setAutoIds((s) => new Set([...[...s].filter((x) => x !== id), to]));
       },
     };
-  }, [draft, dirty, sourceName, tab, autoIds]);
+  }, [draft, base, dirty, sourceName, tab, autoIds]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

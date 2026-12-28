@@ -5,7 +5,7 @@ import type { Issue } from "@/engine";
 import { cn } from "@/lib/utils";
 
 export const iconBtn =
-  "grid size-9 place-items-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:opacity-35";
+  "grid size-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-chip hover:text-ink disabled:pointer-events-none disabled:opacity-35";
 
 /** Count badge for a tab or a card: errors in red, otherwise warnings in amber. */
 export function IssueBadge({ issues, className }: { issues: Issue[]; className?: string }) {
@@ -15,7 +15,7 @@ export function IssueBadge({ issues, className }: { issues: Issue[]; className?:
   return (
     <span
       className={cn(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-[600] leading-none",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-label font-[600] leading-none",
         errors ? "bg-error text-white" : "bg-warn-wash text-warn",
         className,
       )}
@@ -60,17 +60,17 @@ export function ItemCard({
       aria-label={title}
       className={cn("rounded-[28px] bg-surface shadow-1", hasError && "shadow-[inset_0_0_0_2px_var(--color-error),var(--shadow-1)]")}
     >
-      <div className="flex items-center gap-1 py-2 pl-2 pr-3">
+      <div className="flex items-center gap-0 py-2 pl-2 pr-2 sm:gap-1 sm:pr-3">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={bodyId}
           onClick={onToggle}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-[22px] px-4 py-2.5 text-left hover:bg-chip/60"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-[22px] px-2 py-2.5 sm:px-4 text-left hover:bg-chip/60"
         >
           <ChevronDown aria-hidden="true" className={cn("size-[18px] shrink-0 text-ink-muted transition-transform duration-200 motion-reduce:transition-none", !open && "-rotate-90")} />
           <span className="min-w-0">
-            <span className="block truncate text-body-lg font-[540] text-ink">{title}</span>
+            <span className="block break-words text-body-lg font-[540] text-ink">{title}</span>
             <span className="block truncate text-label text-ink-quiet">{subtitle}</span>
           </span>
           <IssueBadge issues={issues} className="ml-auto" />

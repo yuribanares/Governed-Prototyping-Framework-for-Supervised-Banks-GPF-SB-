@@ -12,6 +12,7 @@ import { useDeveloper } from "@/state/developer-context";
 import { useFramework } from "@/state/framework-context";
 import { AdviceTab } from "./AdviceTab";
 import { CriteriaTab } from "./CriteriaTab";
+import { EditEffect } from "./EditEffect";
 import { ExportTab } from "./ExportTab";
 import { IssueBadge } from "./parts";
 import { QuestionsTab } from "./QuestionsTab";
@@ -132,7 +133,7 @@ export function DeveloperScreen() {
             <p className="text-body-lg font-[540] text-error">
               {importProblem.name} was not imported. It has {importProblem.errors.length} {importProblem.errors.length === 1 ? "problem" : "problems"}:
             </p>
-            <button type="button" className="grid size-9 shrink-0 place-items-center rounded-full text-error hover:bg-white/60" aria-label="Dismiss" onClick={() => setImportProblem(null)}>
+            <button type="button" className="grid size-11 shrink-0 place-items-center rounded-full text-error hover:bg-white/60" aria-label="Dismiss" onClick={() => setImportProblem(null)}>
               <X className="size-[18px]" aria-hidden="true" />
             </button>
           </div>
@@ -147,12 +148,12 @@ export function DeveloperScreen() {
       )}
 
       <Tabs.Root value={dev.tab} onValueChange={dev.setTab} className="mt-6">
-        <Tabs.List aria-label="Parts of the framework" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <Tabs.List aria-label="Parts of the framework" className="relative -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {TABS.map((t) => (
             <Tabs.Trigger
               key={t.value}
               value={t.value}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-button text-ink-muted transition-colors duration-150 hover:bg-chip data-[state=active]:bg-selected data-[state=active]:text-link data-[state=active]:shadow-[inset_0_0_0_1.5px_var(--color-ring-green)]"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-button text-ink-muted transition-colors duration-150 hover:bg-chip data-[state=active]:bg-selected data-[state=active]:text-link data-[state=active]:shadow-[inset_0_0_0_1.5px_var(--color-ring-green)]"
             >
               {t.label}
               <IssueBadge issues={dev.issues.filter((i) => i.area === t.area)} />
@@ -165,6 +166,7 @@ export function DeveloperScreen() {
           </Tabs.Content>
         ))}
       </Tabs.Root>
+      <EditEffect />
     </main>
   );
 }

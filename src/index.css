@@ -162,9 +162,14 @@
 }
 
 /* Print or save as PDF: only the record, in black on white. */
+/* Keep a control reached by keyboard clear of the box that stays in view. */
+html:has([data-edit-effect]) {
+  scroll-padding-bottom: 7rem;
+}
+
 @media print {
   @page {
-    margin: 16mm;
+    margin: 13mm 15mm;
   }
   html,
   body {
@@ -180,8 +185,13 @@
     padding: 0 !important;
     max-width: none !important;
   }
-  .print-avoid-break {
-    break-inside: avoid;
+  /* The page may still be fading in when it is printed. */
+  :has([data-print-record]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-print-record] * {
+    print-color-adjust: exact;
   }
   * {
     color: #000 !important;

@@ -76,6 +76,8 @@ test("developer: an edited status is shown in the preview and in the record", as
   await page.getByRole("radio", { name: /^Value/ }).click();
   await app.next("See my prototype");
   // Once in the top bar and once under the result.
-  await expect(page.getByText("Framework content v0.3.1. Our own trial draft.")).toHaveCount(2);
+  await expect(page.getByText("Framework content v0.3.1. Our own trial draft.").filter({ visible: true })).toHaveCount(2);
+  // The one-page summary shows it too, and still says that it is not bank policy.
+  await expect(page.locator("[data-print-record]")).toContainText("Draft, not bank policy. App v0.5.0 (draft). Framework content v0.3.1. Our own trial draft.");
   await expect(page.getByText("Under expert review", { exact: false })).toHaveCount(0);
 });

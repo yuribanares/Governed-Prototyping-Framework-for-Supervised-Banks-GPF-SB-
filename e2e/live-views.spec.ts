@@ -86,6 +86,7 @@ for (const [width, height] of [
         page.evaluate(() => ({
           over: document.documentElement.scrollWidth - innerWidth,
           small: [...document.querySelectorAll("#main a, #main button, #main summary, header button, header a")]
+            .filter((e) => getComputedStyle(e).display !== "inline") // a link inside a sentence keeps the text's size
             .map((e) => [e.textContent?.trim(), e.getBoundingClientRect()] as const)
             .filter(([, b]) => b.width > 0 && (b.height < 43.5 || b.width < 43.5))
             .map(([t]) => t),
@@ -97,10 +98,25 @@ for (const [width, height] of [
     await check("home");
     await app.runFlow("Example", [3, 2, 3, 3, 2], /^Integration/);
     await check("result");
+    await app.tab("What happens next");
+    await check("approval path");
+    await page.getByRole("link", { name: "What if?" }).click();
+    await expect(app.heading("What if one answer changed?")).toBeVisible();
+    await check("what if");
+    await page.getByRole("link", { name: "Back to my answers" }).click();
+    await page.getByRole("link", { name: "See the advice table" }).click();
+    await expect(app.heading("Advice table")).toBeVisible();
+    await check("advice table");
+    await page.goBack();
     await page.getByRole("link", { name: "Change the main question" }).click();
     await expect(app.heading("What must the prototype find out?")).toBeVisible();
     await page.getByRole("link", { name: "Back" }).filter({ visible: true }).click();
     await expect(app.heading("How risky will it be once live?")).toBeVisible();
     await check("risk");
+    await app.go("#/develop");
+    for (const tab of ["Risk criteria", "Main questions", "Advice table", "Tier requirements", "Preview and export"]) {
+      await page.getByRole("tab", { name: new RegExp(tab) }).click();
+      await check(`developer ${tab}`);
+    }
   });
 }

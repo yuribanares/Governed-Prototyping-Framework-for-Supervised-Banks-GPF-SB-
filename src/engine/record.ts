@@ -83,7 +83,7 @@ export function buildRecord(cfg: Framework, state: RecordState) {
     advice: advice
       ? { advised: typeRef(advice.advised), alternative: typeRef(advice.alternative), dataRule: advice.dataRule }
       : null,
-    nextSteps: nextSteps(cfg),
+    nextSteps: nextSteps(cfg, init.kind),
   };
   return { record, problems };
 }
@@ -119,6 +119,7 @@ export function recordToMarkdown(cfg: Framework, r: InitiativeRecord): string {
   L.push("", "## Next steps at each approval step");
   r.nextSteps.forEach((s) => {
     L.push("", `### ${s.id}: ${md(s.gate)}`, "", "- Check: " + md(s.check));
+    if (s.applies !== "yes") L.push("- Applies: " + s.applies);
     L.push(`- BSP area: ${md(s.bspArea)}${s.bspReferences.length ? ` (${md(s.bspReferences.join("; "))})` : ""}`);
   });
   L.push("", "## Disclaimers", "");
