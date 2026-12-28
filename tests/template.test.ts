@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The Initiative Log template: the risk facts added in v0.5.0, and its copy of
+// The Initiative Log template: the risk facts added in v0.4.1, and its copy of
 // the advice table, which must match config/framework.json.
 
 import { readFileSync } from "node:fs";
