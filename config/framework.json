@@ -3,9 +3,9 @@
   "metadata": {
     "name": "GPF-SB (Governed Prototyping Framework for Supervised Banks)",
     "shortName": "GPF-SB",
-    "version": "0.3.0",
-    "status": "Pre-release v0.3: under expert review. Not bank policy. Version 1.0 will be locked after expert acceptance.",
-    "releaseDate": "2026-12-22",
+    "version": "0.3.1",
+    "status": "Under expert review. Not bank policy.",
+    "releaseDate": "2026-12-28",
     "license": "Apache-2.0"
   },
   "principles": [
@@ -119,7 +119,7 @@
       "level": 3,
       "name": "Tier 3",
       "when": "Any criterion at level 3, such as moving money itself or sharing customer data.",
-      "requires": "Committee review before any build."
+      "requires": "Committee review at the existing first approval (business intake), before the production build starts."
     }
   ],
   "mainQuestions": [
@@ -337,7 +337,6 @@
   ],
   "bspNote": "Each control point records what was disclosed about risk and compliance. The mapping to Bangko Sentral ng Pilipinas (BSP) rules shows alignment with BSP expectations; it is not proof of compliance.",
   "disclaimers": [
-    "Pre-release v0.3: under expert review. Not bank policy. Version 1.0 will be locked after expert acceptance.",
     "Provided \"as is\", without warranties or conditions of any kind (Apache License 2.0, sections 7 and 8). Each adopting bank is responsible for its own review, approval and regulatory compliance.",
     "This program stores and sends nothing. A record exists only as a file you download or print.",
     "Do not enter confidential details: no customer, product, partner, system or people names.",

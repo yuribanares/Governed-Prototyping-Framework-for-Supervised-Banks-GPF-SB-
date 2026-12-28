@@ -6,6 +6,24 @@ All notable changes are recorded here. Versions follow [Semantic Versioning](htt
 
 Version 0.x releases are drafts for expert review and may change. **Version 1.0.0 will be locked after expert acceptance** of the framework. After the lock, the framework content (risk criteria and cut-offs, tier rule, advice table and control points) changes only through the process in [GOVERNANCE.md](GOVERNANCE.md), and any change to it needs a new major or minor version as described there.
 
+## [0.4.1] - 2026-12-28 (draft pre-release)
+
+Status: App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.
+
+### Framework content 0.3.1
+
+- Clarified what Tier 3 requires. It said "Committee review before any build."; it now says "Committee review at the existing first approval (business intake), before the production build starts." The rule always meant the production build. No tier, advice cell or control point changes, so no earlier result changes.
+- The status text is now "Under expert review. Not bank policy." It no longer names a version, and the disclaimer that repeated the old status is removed.
+
+### Changed
+
+- Initiative Log template: six new columns, AN to AS, for the five risk facts (1 to 3 each) and whether the researcher's unit worked on the initiative. Column M is the highest of AN to AR, and its cell turns amber when the two differ. All earlier columns, formulas and lists are unchanged.
+- Playwright and `playwright-core` updated together to 1.66.1. The `overrides` entry in `package.json` must always name the same version as `@playwright/test`.
+
+### Fixed
+
+- A status edited in Developer User is now shown in the app and in every record. Before, records left it out and still printed the old "Pre-release v0.3" line. The JSON record also has a new `status` field under `framework`.
+
 ## [0.4.0] - 2026-12-23 (draft pre-release)
 
 Status: App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy. The framework content is unchanged from version 0.3.0.

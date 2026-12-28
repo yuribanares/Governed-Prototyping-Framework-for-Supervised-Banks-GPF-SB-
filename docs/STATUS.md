@@ -1,11 +1,11 @@
 # Status
 
-> **App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
+> **App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
 
 | Item | Status |
 |---|---|
-| Program version | 0.4.0, draft pre-release, released 2026-12-23 |
-| Framework content | Version 0.3.0 (unchanged in program version 0.4.0), under formative evaluation by experts |
+| Program version | 0.4.1, draft pre-release, released 2026-12-28 |
+| Framework content | Version 0.3.1 (Tier 3 wording clarified; no change to any result), under formative evaluation by experts |
 | Version lock | Version 1.0.0 will be locked after expert acceptance (see [GOVERNANCE.md](../GOVERNANCE.md)) |
 | Bank policy | No. It is a proposal under evaluation, not the policy of any bank |
 | Data | None. The repository holds no bank data, and the app stores and sends nothing |

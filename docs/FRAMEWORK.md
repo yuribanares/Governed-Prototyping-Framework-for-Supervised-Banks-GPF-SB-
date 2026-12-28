@@ -1,6 +1,6 @@
-# The framework: GPF-SB version 0.3.0
+# The framework: GPF-SB version 0.3.1
 
-> **Pre-release v0.3: under expert review. Not bank policy. Version 1.0 will be locked after expert acceptance.**
+> **Framework content v0.3.1. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
 
 The Governed Prototyping Framework for Supervised Banks (GPF-SB) tells a product team which kind of prototype to build for an initiative, and which check applies to that prototype at each approval step from request to going live. It covers programs and projects that begin with a prototype. It is a proposal under evaluation, not the policy of any bank.
 
@@ -42,7 +42,7 @@ Everything on this page comes from `config/framework.json`, the single source of
 |---|---|---|
 | Tier 1 | All criteria at level 1, such as staff tools. | Only the product owner's recorded self-check. |
 | Tier 2 | Highest level is 2, such as customer services that only show information. | The usual gate reviews. |
-| Tier 3 | Any criterion at level 3, such as moving money itself or sharing customer data. | Committee review before any build. |
+| Tier 3 | Any criterion at level 3, such as moving money itself or sharing customer data. | Committee review at the existing first approval (business intake), before the production build starts. |
 
 ## 3. Five prototype types
 

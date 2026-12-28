@@ -147,7 +147,7 @@ describe("import", () => {
 
 describe("record builders", () => {
   const state = {
-    appVersion: "0.4.0",
+    appVersion: "0.4.1",
     now: "2026-12-22T08:00:00.000Z",
     initiative: { title: "  Staff leave-request form  ", description: "Made-up example.", kind: "Program" as const },
     answers: { audience: 1, customerData: 1, money: 1, sharing: 1, systems: 1 },
@@ -157,7 +157,7 @@ describe("record builders", () => {
   test("a record holds only the entries, the derived advice, the date and the framework name and version", () => {
     const { record } = buildRecord(CONFIG, state);
     expect(Object.keys(record)).toEqual(["recordType", "app", "framework", "createdAt", "initiative", "risk", "mainQuestion", "advice", "nextSteps"]);
-    expect(record.framework).toEqual({ name: CONFIG.metadata.name, version: "0.3.0", configSource: "built-in" });
+    expect(record.framework).toEqual({ name: CONFIG.metadata.name, version: "0.3.1", status: "Under expert review. Not bank policy.", configSource: "built-in" });
     expect(record.initiative).toEqual({ title: "Staff leave-request form", description: "Made-up example.", kind: "Program" });
     expect(record.advice).toEqual({ advised: { id: "M3", name: "Low-code or no-code build" }, alternative: null, dataRule: CONFIG.advice.workflow!["1"]!.dataRule });
     expect(record.nextSteps.map((s) => s.id)).toEqual(["CP0", "CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]);
@@ -174,6 +174,42 @@ describe("record builders", () => {
     expect(md).toMatch(/## Next steps at each approval step/);
     expect(recordFileName(record, "md")).toBe("gpfsb-record-staff-leave-request-form-2026-12-22.md");
     expect(recordFileName({ ...record, initiative: { ...record.initiative, title: "!!!" } }, "json")).toBe("gpfsb-record-initiative-2026-12-22.json");
+  });
+});
+
+describe("framework status in records", () => {
+  const state = {
+    appVersion: "0.4.1",
+    now: "2026-12-22T08:00:00.000Z",
+    initiative: { title: "Example", description: "", kind: "" as const },
+    answers: { audience: 1, customerData: 1, money: 1, sharing: 1, systems: 1 },
+    mainQuestion: "value",
+  };
+  const markdown = (c: Framework) => recordToMarkdown(c, buildRecord(c, state).record);
+
+  test("an edited status is shown in the Markdown and JSON records, and the old one is not", () => {
+    const old = CONFIG.metadata.status;
+    const c = updateMetadata(CONFIG, { status: "Approved for trial use in our bank." });
+    const md = markdown(c);
+    expect(md).toContain("> App v0.4.1 (draft). Framework content v0.3.1. Approved for trial use in our bank.");
+    expect(md).not.toContain(old);
+    expect(buildRecord(c, state).record.framework.status).toBe("Approved for trial use in our bank.");
+  });
+
+  // Files made with framework content 0.3.0 repeat the status as a disclaimer.
+  test("a status repeated as a disclaimer follows the edit and is printed once", () => {
+    const old = "Pre-release v0.3: under expert review. Not bank policy.";
+    const file = structuredClone(CONFIG);
+    file.metadata.status = old;
+    file.disclaimers.unshift(old);
+    expect(markdown(file).split(old).length - 1).toBe(1);
+    // Typed one letter at a time, as on screen.
+    let c = file;
+    for (const status of ["O", "Ou", "Our own draft."]) c = updateMetadata(c, { status });
+    const md = markdown(c);
+    expect(md).not.toContain("Pre-release v0.3");
+    expect(md.split("Our own draft.").length - 1).toBe(1);
+    expect(c.disclaimers.length).toBe(file.disclaimers.length);
   });
 });
 

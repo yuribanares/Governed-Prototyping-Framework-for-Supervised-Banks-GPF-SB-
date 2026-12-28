@@ -19,7 +19,7 @@ test("a savings goal that moves money automatically gives a Sketch or Mock-up", 
   const advised = await app.runFlow("Savings goal that moves money automatically", [3, 2, 3, 1, 2], /^Value/);
   await expect(advised).toContainText("Sketch or wireframe");
   await expect(app.page.getByRole("region", { name: "Also allowed" })).toContainText("Clickable mock-up");
-  await expect(app.page.getByText("Committee review before any build.")).toBeVisible();
+  await expect(app.page.getByText("Committee review at the existing first approval (business intake), before the production build starts.")).toBeVisible();
 });
 
 test("result: next steps panel, downloads, print and start over", async ({ app, page }) => {
@@ -39,9 +39,9 @@ test("result: next steps panel, downloads, print and start over", async ({ app, 
   const record = JSON.parse(await (await import("node:fs/promises")).readFile((await json.path())!, "utf8"));
   expect(Object.keys(record)).toEqual(["recordType", "app", "framework", "createdAt", "initiative", "risk", "mainQuestion", "advice", "nextSteps"]);
   expect(record.advice.advised.id).toBe("M3");
-  expect(record.app.version).toBe("0.4.0");
-  expect(record.framework.version).toBe("0.3.0");
-  await expect(page.getByText("App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.").first()).toBeVisible();
+  expect(record.app.version).toBe("0.4.1");
+  expect(record.framework.version).toBe("0.3.1");
+  await expect(page.getByText("App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.").first()).toBeVisible();
   await expect(page.getByText(/Pre-release v0\.3/)).toHaveCount(0);
 
   await page.evaluate(() => {

@@ -57,8 +57,25 @@ test("developer: criteria and tiers can be edited and reordered", async ({ app, 
   await page.getByRole("button", { name: "Customer data", exact: false }).first().click();
   await page.getByLabel("Level 2 help text (optional)").fill("Shown on screen but not stored.");
   await page.getByRole("tab", { name: /Tier requirements/ }).click();
-  await page.getByLabel("What it requires").nth(2).fill("Committee review and a board note before any build.");
+  await page.getByLabel("What it requires").nth(2).fill("Committee review and a board note before the production build starts.");
   await expect(page.getByText("Edits not downloaded yet")).toBeVisible();
   await page.getByRole("button", { name: "Reset to the GPF-SB defaults" }).click();
   await expect(page.getByText("Edits not downloaded yet")).toHaveCount(0);
+});
+
+test("developer: an edited status is shown in the preview and in the record", async ({ app, page }) => {
+  await app.go("#/develop");
+  await page.getByRole("tab", { name: /Preview and export/ }).click();
+  await page.getByLabel("Status").fill("Our own trial draft.");
+  await page.getByRole("button", { name: "Preview as Framework User" }).click();
+  await expect(app.heading("Describe your initiative")).toBeVisible();
+  await page.getByLabel("Short title (required)").fill("Made-up example");
+  await app.next();
+  await app.answerRisk([1, 1, 1, 1, 1]);
+  await app.next();
+  await page.getByRole("radio", { name: /^Value/ }).click();
+  await app.next("See my prototype");
+  // Once in the top bar and once under the result.
+  await expect(page.getByText("Framework content v0.3.1. Our own trial draft.")).toHaveCount(2);
+  await expect(page.getByText("Under expert review", { exact: false })).toHaveCount(0);
 });

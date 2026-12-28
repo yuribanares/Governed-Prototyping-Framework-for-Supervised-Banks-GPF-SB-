@@ -1,6 +1,6 @@
 # GPF-SB: Governed Prototyping Framework for Supervised Banks
 
-> **App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
+> **App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.** Version 1.0 will be locked after expert acceptance.
 
 GPF-SB helps a bank choose the right kind of prototype for a new initiative. You describe the initiative, answer five questions about how risky it will be once live, and choose what the prototype must find out. GPF-SB then shows the advised prototype type, any allowed alternative, the data the prototype may use, what the risk tier requires, and the check at each approval step from the prototype request to go-live.
 
@@ -124,11 +124,11 @@ Every pull request and push to `main` runs the checks in `.github/workflows/ci.y
 
 - **The web version** is published by `.github/workflows/pages.yml` on every push to `main`, once GitHub Pages is turned on (Settings, Pages, Source: GitHub Actions).
 - **The offline file** is attached to releases by `.github/workflows/release.yml`:
-  1. A maintainer creates a release on GitHub (Releases, Draft a new release), with a new tag such as `v0.4.0`, and publishes it. Drafts for expert review are marked as pre-releases.
+  1. A maintainer creates a release on GitHub (Releases, Draft a new release), with a new tag such as `v0.4.1`, and publishes it. Drafts for expert review are marked as pre-releases.
   2. The workflow builds `gpf-sb-offline.html` and attaches it to that release under **Assets**, within a few minutes.
   3. If a `v*` tag is pushed without a release, the workflow creates a **draft** pre-release with the file attached, for a maintainer to check and publish.
 - The workflow never publishes a release by itself. Only one run per tag works at a time, so a release that fires two events still gets one file.
-- Version numbers follow [GOVERNANCE.md](GOVERNANCE.md). The app and the framework content have separate versions: this release is app 0.4.0 with framework content 0.3.0.
+- Version numbers follow [GOVERNANCE.md](GOVERNANCE.md). The app and the framework content have separate versions: this release is app 0.4.1 with framework content 0.3.1.
 
 ## 10. Adoption cost, status, data, citation and licence
 
@@ -145,7 +145,7 @@ There is no licence fee. For a bank that adopts the program on its own servers o
 
 ### Draft status and the version 1.0 lock
 
-Versions 0.x are drafts for expert review and may change. **Version 1.0.0 will be locked after expert acceptance.** After that, the framework content changes only through the process in [GOVERNANCE.md](GOVERNANCE.md), and every change gets a new version. The framework content in this release is still version 0.3.0; version 0.4.0 changes the program only. See [docs/STATUS.md](docs/STATUS.md).
+Versions 0.x are drafts for expert review and may change. **Version 1.0.0 will be locked after expert acceptance.** After that, the framework content changes only through the process in [GOVERNANCE.md](GOVERNANCE.md), and every change gets a new version. The framework content in this release is version 0.3.1, which clarifies the Tier 3 wording and changes no result. See [docs/STATUS.md](docs/STATUS.md).
 
 ### No data, and "as is"
 
@@ -156,7 +156,7 @@ Versions 0.x are drafts for expert review and may change. **Version 1.0.0 will b
 
 ### How to cite
 
-Bañares, U. A. C. (2026). *GPF-SB: Governed Prototyping Framework for Supervised Banks* (Version 0.4.0) [Computer software]. https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-
+Bañares, U. A. C. (2026). *GPF-SB: Governed Prototyping Framework for Supervised Banks* (Version 0.4.1) [Computer software]. https://github.com/yuribanares/Governed-Prototyping-Framework-for-Supervised-Banks-GPF-SB-
 
 Machine-readable details are in [CITATION.cff](CITATION.cff) (on GitHub, use **Cite this repository**).
 
