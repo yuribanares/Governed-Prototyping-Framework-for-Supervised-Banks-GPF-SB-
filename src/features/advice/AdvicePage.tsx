@@ -6,6 +6,7 @@ import { LevelGlyph } from "@/components/brand/LevelGlyph";
 import { TypeName } from "@/components/framework/TypeName";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cellSentence, computeTier, getAdvice, levelWord } from "@/engine";
+import { pointerMoved } from "@/lib/pointer";
 import { cn } from "@/lib/utils";
 import { useFramework } from "@/state/framework-context";
 import { useWizard } from "@/state/wizard-context";
@@ -93,7 +94,7 @@ export function AdvicePage() {
                         data-cell={`${row}-${col}`}
                         aria-pressed={on}
                         // Only a real movement counts, not the page opening under a resting pointer.
-                        onMouseMove={(e) => !on && (e.movementX || e.movementY) && pick()}
+                        onMouseMove={() => !on && pointerMoved() && pick()}
                         onFocus={pick}
                         onClick={pick}
                         onKeyDown={(e) => onKey(e, row, col)}

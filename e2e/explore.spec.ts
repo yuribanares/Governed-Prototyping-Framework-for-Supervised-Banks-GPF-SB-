@@ -81,6 +81,10 @@ test("what if: without answers it says what is missing", async ({ app, page }) =
 });
 
 test("advice table: pointer and keyboard explain a cell and mark its row and column", async ({ app, page }) => {
+  // Some browsers report no movement for the first move onto a page.
+  await page.addInitScript(() => {
+    for (const k of ["movementX", "movementY"]) Object.defineProperty(MouseEvent.prototype, k, { get: () => 0 });
+  });
   await app.go("#/advice-table");
   const says = page.getByTestId("cell-sentence");
   const cell = (r: number, c: number) => page.locator(`[data-cell="${r}-${c}"]`);
