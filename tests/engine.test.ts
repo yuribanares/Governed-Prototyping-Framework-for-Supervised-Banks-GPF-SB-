@@ -32,7 +32,7 @@ describe("shipped configuration", () => {
     const r = validateConfig(CONFIG);
     expect(r.errors).toEqual([]);
     expect(r.ok).toBe(true);
-    expect(CONFIG.metadata.version).toBe("0.3.0");
+    expect(CONFIG.metadata.version).toBe("0.3.1");
   });
 
   // v0.3 checked that a generated app/framework.config.js matched the JSON.
@@ -150,7 +150,7 @@ describe("advice table", () => {
 
 function runExample(levels: Answers, question: string) {
   return buildRecord(CONFIG, {
-    appVersion: "0.4.0",
+    appVersion: "0.4.1",
     now: "2026-12-22T00:00:00.000Z",
     initiative: { title: "Example", description: "", kind: "Project" },
     answers: levels,
@@ -185,7 +185,7 @@ describe("examples", () => {
     expect(record.risk.tier).toBe("Tier 3");
     expect(record.advice?.advised?.id).toBe("M1");
     expect(record.advice?.alternative?.id).toBe("M2");
-    expect(record.risk.tierRequires).toMatch(/committee review before any build/i);
+    expect(record.risk.tierRequires).toBe("Committee review at the existing first approval (business intake), before the production build starts.");
   });
 
   // v0.3 tested the prototype-choice form (an "other" type needs a reason).
@@ -193,7 +193,7 @@ describe("examples", () => {
   // equivalent is: missing inputs block the record, and the Markdown export
   // carries the record and the control points with their BSP areas.
   test("record: missing inputs are reported; Markdown export carries the record", () => {
-    const empty = buildRecord(CONFIG, { appVersion: "0.4.0", initiative: { title: " ", description: "", kind: "" }, answers: {}, mainQuestion: null });
+    const empty = buildRecord(CONFIG, { appVersion: "0.4.1", initiative: { title: " ", description: "", kind: "" }, answers: {}, mainQuestion: null });
     expect(empty.problems).toEqual([
       "Give the initiative a short title (step 1).",
       "Answer all 5 risk questions (step 2).",
@@ -206,10 +206,10 @@ describe("examples", () => {
     expect(md).toMatch(/CP5: Systems, risk and controls review/);
     expect(md).toMatch(/BSP Circular No\. 1203 \(2024\)/);
     // The record names both the program and the framework content version.
-    expect(record.app).toEqual({ name: "GPF-SB", version: "0.4.0" });
-    expect(record.framework.version).toBe("0.3.0");
-    expect(md).toContain("> App v0.4.0 (draft). Framework content v0.3.0. Under expert review. Not bank policy.");
-    expect(md).toContain("- Program: GPF-SB app 0.4.0");
+    expect(record.app).toEqual({ name: "GPF-SB", version: "0.4.1" });
+    expect(record.framework.version).toBe("0.3.1");
+    expect(md).toContain("> App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.");
+    expect(md).toContain("- Program: GPF-SB app 0.4.1");
     expect(md).not.toContain("Pre-release v0.3");
   });
 });

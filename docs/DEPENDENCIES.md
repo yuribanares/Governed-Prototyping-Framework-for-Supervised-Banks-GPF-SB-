@@ -27,7 +27,7 @@ GPF-SB keeps dependencies few. Every version is pinned exactly in `package.json`
 | typescript | 7.1.2 | Apache-2.0 | Type checking. |
 | @types/react, @types/react-dom, @types/node | 19.3.4, 19.3.0, 26.6.12 | MIT | Type definitions. |
 | vitest | 5.1.2 | MIT | Unit tests. |
-| @playwright/test | 1.63.0 | Apache-2.0 | Browser (end-to-end) tests. `playwright-core` is held at the same version through `overrides`, so one browser build serves both packages. |
+| @playwright/test | 1.66.1 | Apache-2.0 | Browser (end-to-end) tests. `playwright-core` is held at the same version through `overrides`, so one browser build serves both packages. |
 | @axe-core/playwright | 4.14.1 | MPL-2.0 | Accessibility checks in the browser tests. |
 
 ## Choices made to keep the list short

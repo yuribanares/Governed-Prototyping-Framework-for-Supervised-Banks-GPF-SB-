@@ -159,6 +159,12 @@ export function updateTier(cfg: Framework, level: number, patch: Partial<Pick<Ti
 
 export function updateMetadata(cfg: Framework, patch: Partial<Pick<Metadata, "name" | "shortName" | "version" | "status">>): Framework {
   const next = clone(cfg);
+  // Files made with framework content 0.3.0 repeat the status as a disclaimer;
+  // keep the two the same, so records never show an old status.
+  if (patch.status !== undefined) {
+    const { status } = patch;
+    next.disclaimers = next.disclaimers.map((d) => (d.trim() === cfg.metadata.status.trim() ? status : d));
+  }
   Object.assign(next.metadata, patch);
   return next;
 }

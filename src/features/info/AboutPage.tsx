@@ -25,7 +25,7 @@ export function AboutPage() {
       <Section title="Draft status">
         <p>
           {versionLabel(app.version, defaultConfig)} Program version {app.version}. Framework content version {m.version}
-          (unchanged since the proposal defence; it changes only through the governance process).
+          (it changes only through the governance process).
         </p>
         <p>
           Version 1.0 will be locked after expert acceptance. After that, the framework content changes only through the

@@ -24,15 +24,16 @@ export interface RecordState {
 
 /**
  * The one version line used everywhere: the program version and the version
- * of the framework content, which are released separately.
+ * of the framework content, which are released separately, then the status the
+ * framework itself states (metadata.status), so an edited status is shown.
  */
 export function versionLabel(appVersion: string, cfg: Framework): string {
-  return `App v${appVersion} (draft). Framework content v${cfg.metadata.version}. Under expert review. Not bank policy.`;
+  return `App v${appVersion} (draft). Framework content v${cfg.metadata.version}. ${cfg.metadata.status.trim()}`;
 }
 
 /**
- * The framework's disclaimers without its own status line (that line names
- * only the framework version; versionLabel replaces it).
+ * The framework's disclaimers, without one that only repeats its status
+ * (as in framework content 0.3.0), because versionLabel already shows it.
  */
 export function recordDisclaimers(cfg: Framework): string[] {
   return cfg.disclaimers.filter((d) => d.trim() !== cfg.metadata.status.trim());
@@ -59,6 +60,7 @@ export function buildRecord(cfg: Framework, state: RecordState) {
     framework: {
       name: cfg.metadata.name,
       version: cfg.metadata.version,
+      status: cfg.metadata.status.trim(),
       configSource: state.configSource ?? "built-in",
     },
     createdAt: state.now ?? new Date().toISOString(),
