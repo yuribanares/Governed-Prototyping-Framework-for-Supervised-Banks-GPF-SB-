@@ -1,55 +1,35 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight } from "lucide-react";
-import * as m from "motion/react-m";
-import { useRise } from "@/lib/motion";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** A start-view task: a white card on the canvas, entirely clickable. */
+/** One of the two modes, as a single clickable row. */
 export function TaskCard({
   to,
   icon: Icon,
   title,
   description,
-  action,
   tone = "green",
 }: {
   to: string;
   icon: LucideIcon;
   title: string;
   description: string;
-  action: string;
   tone?: "green" | "grey";
 }) {
-  const rise = useRise();
   return (
-    <m.a
-      variants={rise}
+    <a
       href={to}
-      className="lift group flex min-h-[236px] flex-col rounded-[28px] bg-surface p-7 shadow-1"
+      className={cn(
+        "flex items-center gap-4 rounded-[24px] px-6 py-4 transition-colors duration-150",
+        tone === "green" ? "bg-selected hover:bg-primary" : "bg-chip hover:bg-chip-hover",
+      )}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "grid size-12 place-items-center rounded-full",
-          tone === "green" ? "bg-selected text-link" : "bg-chip text-ink",
-        )}
-      >
-        <Icon className="size-[22px]" strokeWidth={1.75} />
-      </span>
-      <h2 className="mt-6 text-heading text-ink">{title}</h2>
-      <p className="mt-2 text-body-lg text-ink-muted">{description}</p>
-      <span className="mt-auto flex items-center justify-between pt-6">
-        <span className="text-button text-link">{action}</span>
-        <span
-          aria-hidden="true"
-          className={cn(
-            "grid size-10 place-items-center rounded-full transition-[background-color,transform] duration-150 ease-(--ease-out-soft) group-hover:translate-x-0.5",
-            tone === "green" ? "bg-primary text-black group-hover:bg-primary-hover" : "bg-chip text-ink group-hover:bg-chip-hover",
-          )}
-        >
-          <ArrowRight className="size-[18px]" />
-        </span>
-      </span>
-    </m.a>
+      <Icon aria-hidden="true" className="size-6 shrink-0 text-ink" strokeWidth={1.75} />
+      <div className="min-w-0 flex-1">
+        <h3 className="text-body-lg font-[540] text-ink">{title}</h3>
+        <span className="block text-balance text-body text-ink">{description}</span>
+      </div>
+      <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-ink" />
+    </a>
   );
 }

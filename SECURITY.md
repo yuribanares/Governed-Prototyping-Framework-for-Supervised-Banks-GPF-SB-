@@ -13,8 +13,8 @@
 
 | Version | Supported |
 |---|---|
-| 0.4.x (draft) | Yes |
-| 0.3.x (draft) | No (use 0.4.x) |
+| 0.5.x (draft) | Yes |
+| 0.4.x and earlier (drafts) | No (use 0.5.x) |
 
 ## Dependency policy
 

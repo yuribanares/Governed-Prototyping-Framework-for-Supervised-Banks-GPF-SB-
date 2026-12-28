@@ -48,3 +48,25 @@ export function setByDetails(cfg: Framework, answers: Answers, result: TierResul
 export function levelLabel(cfg: Framework, level: number): string {
   return cfg.levels.find((l) => l.value === level)?.label ?? `Level ${level}`;
 }
+
+/** The word for a level, taken from its label: "Level 3 (high)" gives "high". */
+export function levelWord(cfg: Framework, level: number): string {
+  const label = levelLabel(cfg, level);
+  return /\(([^)]+)\)/.exec(label)?.[1]?.trim() ?? label;
+}
+
+/** "a", "a and b", "a, b and c" */
+export function joinAnd(items: string[]): string {
+  return items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+/** One sentence that says which answers set the tier. Empty when nothing is answered. */
+export function tierReason(cfg: Framework, answers: Answers): string {
+  const r = computeTier(cfg, answers);
+  if (!r.level || !r.tier) return "";
+  const lead = `This is ${r.tier.name}${r.complete ? "" : " so far"} because`;
+  const names = r.setBy.map((id) => cfg.criteria.find((c) => c.id === id)?.label ?? id);
+  if (names.length === 1) return `${lead} ${names[0]} reaches level ${r.level}.`;
+  if (r.complete && names.length === cfg.criteria.length) return `${lead} every answer is at level ${r.level}.`;
+  return `${lead} ${names.length} answers reach level ${r.level}: ${joinAnd(names)}.`;
+}

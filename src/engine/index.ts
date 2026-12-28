@@ -6,5 +6,6 @@ export * from "./types";
 export * from "./validate";
 export * from "./tier";
 export * from "./advice";
+export * from "./compare";
 export * from "./record";
 export * from "./edit";

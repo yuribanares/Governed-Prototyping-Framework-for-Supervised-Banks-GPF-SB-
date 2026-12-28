@@ -47,7 +47,7 @@ export function ExportTab() {
                 <li key={i.severity + i.path + i.message} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 rounded-[16px] bg-canvas px-4 py-3">
                   <IssueLine issue={i} />
                   {TAB_OF[i.area] !== "export" && (
-                    <button type="button" className="text-button text-link underline-offset-2 hover:underline" onClick={() => setTab(TAB_OF[i.area])}>
+                    <button type="button" className="min-h-11 text-button text-link underline-offset-2 hover:underline" onClick={() => setTab(TAB_OF[i.area])}>
                       Go to {i.area === "questions" ? "main questions" : i.area === "tiers" ? "tier requirements" : i.area === "advice" ? "advice table" : "risk criteria"}
                     </button>
                   )}

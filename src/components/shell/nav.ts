@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, CodeXml, Compass, House, Info, Scale, SlidersHorizontal } from "lucide-react";
+import { BookOpen, CodeXml, Compass, House, Info, Scale, SlidersHorizontal, Table2 } from "lucide-react";
 import { app } from "@/content/app";
 import { href, routes, type RoutePath } from "@/lib/router";
 
@@ -19,6 +19,7 @@ export const modeNav: NavItem[] = [
 ];
 
 export const infoNav: NavItem[] = [
+  { label: "Advice table", icon: Table2, href: href(routes.advice), match: (p) => p === routes.advice },
   { label: "About", icon: Info, href: href(routes.about), match: (p) => p === routes.about },
   { label: "How to use", icon: BookOpen, href: href(routes.howTo), match: (p) => p === routes.howTo },
   { label: "GitHub", icon: CodeXml, href: app.repoUrl, external: true },

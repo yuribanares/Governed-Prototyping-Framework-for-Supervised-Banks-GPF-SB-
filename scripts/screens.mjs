@@ -71,50 +71,59 @@ for (const size of ["desktop", "mobile"]) {
   await next(p, "See my prototype");
   await settle(p, 1400);
   await shot(p, "05-result", size);
-  await p.getByRole("button", { name: "Next steps at each approval step" }).click();
-  await settle(p, 400);
-  await p.getByRole("button", { name: "Next steps at each approval step" }).scrollIntoViewIfNeeded();
-  await shot(p, "06-result-next-steps", size);
+  await p.getByRole("tab", { name: "What happens next" }).click();
+  await next(p, "Next step");
+  await shot(p, "06-result-path", size, true);
+  await p.getByRole("link", { name: "What if?" }).click();
+  await settle(p);
+  await p.getByLabel("Answer to change").selectOption({ label: "Main question" });
+  await p.getByRole("radio", { name: /^Workflow/ }).click();
+  await shot(p, "07-what-if", size, true);
+  await p.getByRole("link", { name: "Back to my answers" }).click();
+  await settle(p);
+  await p.getByRole("link", { name: "See the advice table" }).click();
+  await settle(p);
+  await shot(p, "08-advice-table", size);
 
   await go(p, "#/develop");
-  await shot(p, "07-developer-criteria", size);
+  await shot(p, "09-developer-criteria", size);
   await p.getByRole("button", { name: "Who uses it", exact: false }).first().click();
   await p.getByLabel("Name").first().scrollIntoViewIfNeeded();
-  await shot(p, "08-developer-criterion-open", size, false);
+  await shot(p, "10-developer-criterion-open", size, false);
   await p.getByRole("tab", { name: /Main questions/ }).click();
   await p.getByRole("button", { name: "Add a main question" }).click();
   await p.getByLabel("Name").last().fill("Compliance");
   await settle(p, 300);
-  await shot(p, "09-developer-main-questions", size, false);
+  await shot(p, "11-developer-main-questions", size, false);
   await p.getByRole("tab", { name: /Advice table/ }).click();
   await p.getByRole("region", { name: /^Compliance/ }).scrollIntoViewIfNeeded();
-  await shot(p, "10-developer-advice-flagged", size, false);
+  await shot(p, "12-developer-advice-flagged", size, false);
   await p.getByRole("tab", { name: /Tier requirements/ }).click();
   await p.evaluate(() => window.scrollTo(0, 0));
-  await shot(p, "11-developer-tiers", size);
+  await shot(p, "13-developer-tiers", size);
   await p.getByRole("tab", { name: /Preview and export/ }).click();
-  await shot(p, "12-developer-preview-export", size);
+  await shot(p, "14-developer-preview-export", size);
   await p.getByTestId("import-input").setInputFiles({ name: "broken.json", mimeType: "application/json", buffer: Buffer.from('{"metadata":{"version":"v1"}}') });
   await p.evaluate(() => window.scrollTo(0, 0));
-  await shot(p, "13-developer-import-error", size, false);
+  await shot(p, "15-developer-import-error", size, false);
   await p.getByRole("button", { name: "Reset to the GPF-SB defaults" }).click();
   await p.getByRole("button", { name: "Preview as Framework User" }).click();
   await settle(p);
-  await shot(p, "14-preview-mode", size, false);
+  await shot(p, "16-preview-mode", size, false);
   await p.getByRole("button", { name: "Back to Developer User" }).click();
 
   await go(p, "#/about");
-  await shot(p, "15-about", size);
+  await shot(p, "17-about", size);
   await go(p, "#/how-to-use");
-  await shot(p, "16-how-to-use", size);
+  await shot(p, "18-how-to-use", size);
   if (size === "mobile") {
     await p.getByRole("button", { name: "Open menu" }).click();
     await settle(p, 500);
-    await shot(p, "17-menu", size, false);
+    await shot(p, "19-menu", size, false);
   } else {
     await p.getByRole("button", { name: "Collapse navigation" }).click();
     await settle(p, 500);
-    await shot(p, "17-rail-collapsed", size);
+    await shot(p, "19-rail-collapsed", size);
   }
   await p.context().close();
 }

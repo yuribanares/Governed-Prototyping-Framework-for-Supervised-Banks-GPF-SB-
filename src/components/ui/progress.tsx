@@ -32,7 +32,7 @@ function Progress({
           className={cn("h-full w-full origin-left rounded-full bg-ring-green", indicatorClassName)}
           initial={false}
           animate={{ scaleX: pct }}
-          transition={{ duration: 0.5, ease: easeOutSoft }}
+          transition={{ duration: 0.35, ease: easeOutSoft }}
         />
       )}
     </div>

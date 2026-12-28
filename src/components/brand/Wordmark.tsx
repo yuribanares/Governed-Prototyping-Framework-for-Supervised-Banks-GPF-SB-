@@ -6,7 +6,7 @@ export function Wordmark({ className, showName = true }: { className?: string; s
   return (
     <a
       href={href(routes.start)}
-      className={cn("inline-flex h-10 items-center gap-2.5 rounded-full text-[17px] font-[560] text-ink", className)}
+      className={cn("inline-flex h-11 items-center gap-2.5 rounded-full text-[17px] font-[560] text-ink", className)}
     >
       <LevelGlyph level={3} className="h-[18px] gap-[3px]" barClassName="w-[5px]" />
       {showName && <span>GPF-SB</span>}

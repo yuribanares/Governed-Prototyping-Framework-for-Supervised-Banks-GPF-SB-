@@ -5,31 +5,43 @@ import { expect, test } from "./fixtures";
 test("staff leave-request form gives a Low-code build", async ({ app }) => {
   const advised = await app.runFlow("Staff leave-request form", [1, 1, 1, 1, 1], /^Workflow/);
   await expect(advised).toContainText("Low-code or no-code build");
-  await expect(app.page.getByText("Only the product owner's recorded self-check.")).toBeVisible();
-  await expect(app.page.getByText("No alternative is allowed")).toBeVisible();
+  await app.tab("What you may use");
+  await expect(app.page.getByText("Nothing else. Use the advised type.")).toBeVisible();
+  await app.tab("What happens next");
+  await expect(app.page.getByRole("tabpanel")).toContainText("Only the product owner's recorded self-check.");
 });
 
 test("live exchange rates in the app gives a Connection test", async ({ app }) => {
   const advised = await app.runFlow("Live exchange rates in the app", [2, 1, 1, 2, 2], /^Integration/);
   await expect(advised).toContainText("System connection test");
+  await app.tab("What happens next");
   await expect(app.page.getByRole("heading", { name: "What Tier 2 requires" })).toBeVisible();
 });
 
 test("a savings goal that moves money automatically gives a Sketch or Mock-up", async ({ app }) => {
   const advised = await app.runFlow("Savings goal that moves money automatically", [3, 2, 3, 1, 2], /^Value/);
   await expect(advised).toContainText("Sketch or wireframe");
+  await app.tab("What you may use");
   await expect(app.page.getByRole("region", { name: "Also allowed" })).toContainText("Clickable mock-up");
-  await expect(app.page.getByText("Committee review at the existing first approval (business intake), before the production build starts.")).toBeVisible();
+  await app.tab("What happens next");
+  await expect(app.page.getByRole("tabpanel")).toContainText(
+    "Committee review at the existing first approval (business intake), before the production build starts.",
+  );
 });
 
-test("result: next steps panel, downloads, print and start over", async ({ app, page }) => {
+test("result: tabs, downloads, print and start over", async ({ app, page }) => {
   await app.runFlow("Staff leave-request form", [1, 1, 1, 1, 1], /^Workflow/);
-  const toggle = page.getByRole("button", { name: "Next steps at each approval step" });
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  for (const cp of ["CP0", "CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]) await expect(page.locator(`#${await toggle.getAttribute("aria-controls")}`)).toContainText(cp);
-  await expect(page.getByText("BSP area: Audit and operational resilience").first()).toBeVisible();
+  // One tab at a time, by mouse and by arrow keys.
+  const panel = page.getByRole("tabpanel");
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toContainText("This is Tier 1 because every answer is at level 1.");
+  await page.getByRole("tab", { name: "Why this one" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(panel).toContainText("made-up or masked data only");
+  await expect(panel).toContainText("Masked data is real data with identifying details hidden.");
+  await page.keyboard.press("ArrowRight");
+  await expect(panel).toContainText("CP0");
+  await expect(panel).toHaveCount(1);
   // Read-only: no form fields on the result.
   await expect(page.locator("main input, main textarea, main select")).toHaveCount(0);
 
@@ -39,9 +51,9 @@ test("result: next steps panel, downloads, print and start over", async ({ app, 
   const record = JSON.parse(await (await import("node:fs/promises")).readFile((await json.path())!, "utf8"));
   expect(Object.keys(record)).toEqual(["recordType", "app", "framework", "createdAt", "initiative", "risk", "mainQuestion", "advice", "nextSteps"]);
   expect(record.advice.advised.id).toBe("M3");
-  expect(record.app.version).toBe("0.4.1");
+  expect(record.app.version).toBe("0.5.0");
   expect(record.framework.version).toBe("0.3.1");
-  await expect(page.getByText("App v0.4.1 (draft). Framework content v0.3.1. Under expert review. Not bank policy.").first()).toBeVisible();
+  await expect(page.getByText("App v0.5.0 (draft). Framework content v0.3.1. Under expert review. Not bank policy.").first()).toBeVisible();
   await expect(page.getByText(/Pre-release v0\.3/)).toHaveCount(0);
 
   await page.evaluate(() => {
@@ -52,7 +64,11 @@ test("result: next steps panel, downloads, print and start over", async ({ app, 
   expect(await page.evaluate(() => (window as unknown as { __printed: boolean }).__printed)).toBe(true);
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("navigation", { name: "Modes" })).toBeHidden();
-  await expect(page.getByText("CP6").last()).toBeVisible();
+  // On paper a one-page summary appears, not only the open tab.
+  const paper = page.locator("[data-print-record]");
+  await expect(paper).toBeVisible();
+  for (const text of ["Draft. App v0.5.0 (draft).", "Not bank policy.", "Low-code or no-code build", "CP0", "CP6", "Only the product owner's recorded self-check.", "Provided \"as is\""]) await expect(paper).toContainText(text);
+  await expect(page.getByRole("tablist")).toBeHidden();
   await page.emulateMedia({ media: "screen" });
 
   await page.getByRole("button", { name: "Start over" }).click();

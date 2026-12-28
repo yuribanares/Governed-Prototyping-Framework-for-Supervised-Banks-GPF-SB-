@@ -14,7 +14,7 @@
 }
 
 /*
-  GPF-SB v0.4 tokens: green product shell.
+  GPF-SB v0.5 tokens: green product shell.
   Depth comes from tone and soft shadow, never from lines.
   Contrast (WCAG AA) checked for every text pair in use:
     ink #1F1F1F on chip 14.5:1; ink-muted #444746 on chip 8.3:1;
@@ -27,8 +27,6 @@
   --color-primary: #a8e6c1;
   --color-primary-hover: #93ddb1;
   --color-link: #0b6b3a;
-  --color-glow: #c9f2d9;
-  --color-glow-fade: #f3faf6;
   --color-canvas: #faf9f9;
   --color-surface: #ffffff;
   --color-chip: #f2f0f0;
@@ -63,6 +61,11 @@
 }
 
 /* Type scale from the approved spec. Light, modest; no uppercase, tracking or italics. */
+@utility text-hero {
+  font-size: 46px;
+  line-height: 52px;
+  font-weight: 320;
+}
 @utility text-display {
   font-size: 36px;
   line-height: 44px;
@@ -74,26 +77,26 @@
   font-weight: 350;
 }
 @utility text-body-lg {
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 18px;
+  line-height: 27px;
 }
 @utility text-body {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
 }
 @utility text-button {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 20px;
   font-weight: 500;
 }
 @utility text-label {
-  font-size: 13px;
-  line-height: 17px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 400;
 }
 @utility text-label-strong {
-  font-size: 13px;
-  line-height: 17px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 540;
 }
 
@@ -123,8 +126,8 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     min-height: 100dvh;
@@ -159,9 +162,14 @@
 }
 
 /* Print or save as PDF: only the record, in black on white. */
+/* Keep a control reached by keyboard clear of the box that stays in view. */
+html:has([data-edit-effect]) {
+  scroll-padding-bottom: 7rem;
+}
+
 @media print {
   @page {
-    margin: 16mm;
+    margin: 13mm 15mm;
   }
   html,
   body {
@@ -177,8 +185,13 @@
     padding: 0 !important;
     max-width: none !important;
   }
-  .print-avoid-break {
-    break-inside: avoid;
+  /* The page may still be fading in when it is printed. */
+  :has([data-print-record]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-print-record] * {
+    print-color-adjust: exact;
   }
   * {
     color: #000 !important;
