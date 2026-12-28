@@ -51,6 +51,11 @@ export class App {
     await this.page.getByRole("button", { name }).filter({ visible: true }).first().click();
   }
 
+  /** Open one of the result's tabs. */
+  async tab(name: string) {
+    await this.page.getByRole("tab", { name }).click();
+  }
+
   /** Choose one level per criterion, in config order (labels as on screen). */
   async answerRisk(levels: number[], names = DEFAULT_CRITERIA) {
     for (const [i, level] of levels.entries()) {

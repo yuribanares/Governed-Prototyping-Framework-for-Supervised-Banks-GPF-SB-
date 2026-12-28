@@ -2,13 +2,12 @@ import { useId } from "react";
 import { Check } from "lucide-react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { LevelGlyph } from "@/components/brand/LevelGlyph";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { levelLabel, type Criterion, type Framework } from "@/engine";
 import { springNoBounce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/** One risk criterion; its three levels are radio tiles. All labels come from the config. */
+/** One risk criterion; its three levels are radio tiles, low to high. All labels come from the config. */
 export function CriterionCard({
   cfg,
   criterion,
@@ -24,22 +23,26 @@ export function CriterionCard({
   const reduce = useReducedMotion();
   const titleId = `${id}-title`;
   const helpId = `${id}-help`;
+  // Short answers sit side by side, low to high; long ones read better as rows.
+  const rows = criterion.levels.some((l) => l.label.length > 60);
 
   return (
     <section aria-labelledby={titleId}>
-      <h2 id={titleId} className="text-body-lg font-[540] text-ink">
-        {criterion.label}
-      </h2>
-      <p id={helpId} className="mt-1 text-body text-ink-muted">
-        {criterion.help}
-      </p>
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h2 id={titleId} className="text-body-lg font-[540] text-ink">
+          {criterion.label}
+        </h2>
+        <p id={helpId} className="text-body text-ink-muted">
+          {criterion.help}
+        </p>
+      </div>
 
       <RadioGroup
         aria-labelledby={titleId}
         aria-describedby={helpId}
         value={value ? String(value) : ""}
         onValueChange={(v) => onChange(Number(v))}
-        className="mt-4 gap-2"
+        className={cn("mt-2.5 gap-2", !rows && "sm:auto-cols-fr sm:grid-flow-col")}
       >
         {criterion.levels.map((opt) => {
           const checked = value === opt.level;
@@ -48,10 +51,11 @@ export function CriterionCard({
               key={opt.level}
               value={String(opt.level)}
               className={cn(
-                "lift group grid w-full grid-cols-[24px_minmax(0,1fr)] items-start gap-x-3.5 gap-y-1 rounded-[20px] px-4 py-3.5 text-left sm:grid-cols-[24px_168px_minmax(0,1fr)] sm:items-center",
-                "transition-[background-color,box-shadow,transform] duration-[180ms]",
+                "grid w-full grid-cols-[24px_minmax(0,1fr)] content-start items-start gap-x-3 rounded-[18px] px-3.5 py-2.5 text-left",
+                rows ? "sm:grid-cols-[24px_116px_minmax(0,1fr)]" : "sm:h-full sm:gap-y-1.5 sm:py-3",
+                "transition-[background-color,box-shadow] duration-[180ms]",
                 checked
-                  ? "bg-selected shadow-[inset_0_0_0_2px_var(--color-ring-green),var(--shadow-2)] hover:shadow-[inset_0_0_0_2px_var(--color-ring-green),var(--shadow-lift)]"
+                  ? "bg-selected shadow-[inset_0_0_0_2px_var(--color-ring-green)]"
                   : "bg-chip hover:bg-chip-hover",
               )}
             >
@@ -59,7 +63,7 @@ export function CriterionCard({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "relative grid size-6 place-items-center rounded-full transition-[box-shadow] duration-[180ms] max-sm:row-span-2 max-sm:mt-[-2px]",
+                  "relative grid size-6 place-items-center rounded-full transition-[box-shadow] duration-[180ms] max-sm:row-span-2 max-sm:mt-2.5",
                   checked ? "shadow-none" : "shadow-[inset_0_0_0_1.5px_var(--color-ink-quiet)]",
                 )}
               >
@@ -78,11 +82,10 @@ export function CriterionCard({
                   )}
                 </AnimatePresence>
               </span>
-              <span className={cn("flex items-center gap-2.5 text-label", checked ? "text-link" : "text-ink-muted")}>
-                <LevelGlyph level={opt.level} className="h-3" barClassName="w-[3.5px]" offClassName="bg-ink-quiet/25" />
+              <span className={cn("flex min-h-6 items-center text-label max-sm:min-h-5", checked ? "text-link" : "text-ink-muted")}>
                 <span className={checked ? "font-[540]" : undefined}>{levelLabel(cfg, opt.level)}</span>
               </span>
-              <span className="text-body text-ink max-sm:col-start-2">
+              <span className={cn("text-body text-ink max-sm:col-start-2", !rows && "sm:col-span-2")}>
                 {opt.label}
                 {opt.help && <span className="mt-0.5 block text-label text-ink-muted">{opt.help}</span>}
               </span>

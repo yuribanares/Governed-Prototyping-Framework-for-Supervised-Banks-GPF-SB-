@@ -31,7 +31,7 @@ export const springNoBounce: Transition = { type: "spring", bounce: 0, duration:
  * A child of a staggered entrance. With reduced motion there is no movement
  * at all, only the fade, so no transform is ever applied.
  */
-export function useRise(distance = 8, duration = 0.42): Variants {
+export function useRise(distance = 8, duration = 0.35): Variants {
   const reduce = useReducedMotion();
   return {
     hidden: reduce ? { opacity: 0 } : { opacity: 0, y: distance },

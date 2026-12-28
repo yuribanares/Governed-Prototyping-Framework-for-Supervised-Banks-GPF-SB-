@@ -9,8 +9,6 @@ import { navigate, routes } from "@/lib/router";
 import { useFramework } from "@/state/framework-context";
 import { easeOutSoft } from "@/lib/motion";
 import type { RoutePath } from "@/lib/router";
-import { Glow } from "./Glow";
-import { GlowProvider } from "./glow-context";
 import { RailContent } from "./RailContent";
 import { locationLabel } from "./nav";
 
@@ -28,16 +26,15 @@ function DraftChip({ className = "" }: { className?: string }) {
 }
 
 const iconBtn =
-  "grid size-10 place-items-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-chip hover:text-ink";
+  "grid size-11 place-items-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-chip hover:text-ink";
 
 /**
  * Product shell: a white rail (collapsible on wide screens, a sheet on small
- * ones), a warm canvas with the glow, and the active view centred in it.
+ * ones), a plain canvas, and the active view centred in it.
  */
 export function AppShell({ path, children }: { path: RoutePath; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [glow, setGlow] = useState(0);
   const fw = useFramework();
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const sheetTitle = useId();
@@ -80,8 +77,6 @@ export function AppShell({ path, children }: { path: RoutePath; children: ReactN
       </m.aside>
 
       <div className="relative isolate flex min-w-0 flex-1 flex-col">
-        <Glow level={glow} />
-
         {/* Top bar */}
         <header className="no-print relative z-20 flex flex-wrap items-center gap-x-3 gap-y-2 px-4 pb-2 pt-3 sm:px-6 lg:h-16 lg:flex-nowrap lg:px-10 lg:py-0">
           <button
@@ -115,7 +110,7 @@ export function AppShell({ path, children }: { path: RoutePath; children: ReactN
               Previewing your edited framework
               <button
                 type="button"
-                className="h-7 rounded-full bg-surface px-3 text-label-strong text-ink hover:bg-chip"
+                className="h-11 rounded-full bg-surface px-4 text-label-strong text-ink hover:bg-chip"
                 onClick={() => {
                   fw.endPreview();
                   navigate(routes.developer);
@@ -128,11 +123,9 @@ export function AppShell({ path, children }: { path: RoutePath; children: ReactN
           <DraftChip className={`max-lg:order-last max-lg:basis-full max-lg:justify-center ${fw.preview ? "" : "lg:ml-auto"}`} />
         </header>
 
-        <GlowProvider onChange={setGlow}>
-          <div className="relative flex flex-1 flex-col">{children}</div>
-        </GlowProvider>
+        <div className="relative flex flex-1 flex-col">{children}</div>
 
-        <footer className="no-print px-6 pb-6 pt-10 text-center text-label text-ink-quiet lg:px-10">{app.footer}</footer>
+        <footer className="no-print px-6 pb-4 pt-5 text-center text-label text-ink-quiet lg:px-10">{app.footer}</footer>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Answers, Initiative } from "@/engine";
+import type { Example } from "@/content/examples";
 import { useFramework } from "./framework-context";
 
 /**
@@ -16,6 +17,10 @@ interface WizardState {
   setMainQuestion: (id: string) => void;
   createdAt: string | null;
   setCreatedAt: (iso: string) => void;
+  /** True when the user has typed or chosen anything. */
+  started: boolean;
+  /** Fill every step with a made-up example. */
+  loadExample: (ex: Example) => void;
   reset: () => void;
 }
 
@@ -47,6 +52,13 @@ export function WizardProvider({ children }: { children: ReactNode }) {
       setMainQuestion,
       createdAt,
       setCreatedAt,
+      started: Boolean(initiative.title || initiative.description || initiative.kind || mainQuestion || Object.keys(risk).length),
+      loadExample: (ex) => {
+        setInit({ title: ex.title, description: ex.description, kind: "" });
+        setRiskState({ ...ex.answers });
+        setMainQuestion(ex.mainQuestion);
+        setCreatedAt(null);
+      },
       reset: () => {
         setInit(empty);
         setRiskState({});

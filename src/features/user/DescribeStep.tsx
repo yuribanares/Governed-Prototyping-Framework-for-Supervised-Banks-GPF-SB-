@@ -82,7 +82,7 @@ export function DescribeStep() {
                   key={k.label}
                   value={k.value === "" ? "none" : k.value}
                   className={cn(
-                    "h-10 rounded-full px-4 text-button transition-[background-color,box-shadow] duration-150",
+                    "h-11 rounded-full px-4 text-button transition-[background-color,box-shadow] duration-150",
                     on ? "bg-selected text-link shadow-[inset_0_0_0_2px_var(--color-ring-green)]" : "bg-chip text-ink hover:bg-chip-hover",
                   )}
                 >
